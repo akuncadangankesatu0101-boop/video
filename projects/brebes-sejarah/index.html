@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sejarah Kabupaten Brebes — Motion Graphic</title>
+<!--
+  Motion graphic naratif "Sejarah Kabupaten Brebes".
+  Naskah diadaptasi dari https://brebeskab.go.id/index.php/pages/sejarah
+  Mandiri (tanpa dependensi eksternal): font & gambar di-bundle lokal.
+  Timeline tunggal, deterministik — dapat di-seek untuk capture frame presisi.
+  API: window.__mg.seek(detik) / .play() / .pause() / .duration / .scenes
+-->
+<style>
+/* ---------- Fonts (lokal) ---------- */
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-display-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-display-latin-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;font-display:block}
+@font-face{font-family:'Playfair Display';src:url('assets/fonts/playfair-display-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:block}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2');font-weight:800;font-style:normal;font-display:block}
+
+:root{
+  --ink:#061720; --ink2:#0a2530; --ink3:#0e3140;
+  --gold:#e8b64c; --gold2:#f6d78a; --aqua:#57d2e0; --cream:#f5efe1;
+  --red:#d4483b; --green:#7db86a;
+  --serif:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans:'Plus Jakarta Sans', 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:#030b10;font-family:var(--sans);color:var(--cream);overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+
+#viewport{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:
+  radial-gradient(1200px 700px at 50% -10%, #0a2230 0%, #030b10 60%)}
+#stageWrap{position:relative;flex:none}
+#stage{position:absolute;top:0;left:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;
+  border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(245,239,225,.09);background:var(--ink)}
+
+/* ---------- Latar ---------- */
+#bg{position:absolute;inset:0;z-index:0;background:
+  linear-gradient(165deg,#071c26 0%,#0a2530 45%,#061a24 100%)}
+#glow1{position:absolute;width:900px;height:600px;left:-180px;top:-220px;
+  background:radial-gradient(closest-side, rgba(87,210,224,.16), transparent 70%);}
+#glow2{position:absolute;width:820px;height:560px;right:-200px;bottom:-240px;
+  background:radial-gradient(closest-side, rgba(232,182,76,.12), transparent 70%);}
+#contours{position:absolute;left:0;top:0;width:1280px;height:720px;opacity:.55}
+#motes{position:absolute;inset:0;z-index:1;pointer-events:none}
+#grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.9'/></svg>")}
+#vig{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 52%, rgba(2,9,14,.55) 100%)}
+
+/* ---------- Scene dasar ---------- */
+.scene{position:absolute;inset:0;z-index:2;opacity:0;visibility:hidden;transform-origin:center center;
+  will-change:opacity,transform}
+.scene *{user-select:none}
+
+.kicker{font:600 14px/1 var(--sans);letter-spacing:.34em;color:var(--gold);text-transform:uppercase}
+.h2{font:700 46px/1.12 var(--serif);color:var(--cream);letter-spacing:.01em}
+.head{position:absolute;left:80px;top:60px}
+.head.center{left:0;right:0;text-align:center}
+.head .kicker{margin-bottom:14px}
+.gold-text{background:linear-gradient(180deg,#f9e3ae 0%,#e8b64c 55%,#c98f2e 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+  border:1px solid rgba(245,239,225,.15);border-radius:16px}
+.chip{display:inline-flex;align-items:center;padding:9px 17px;border-radius:999px;
+  border:1px solid rgba(245,239,225,.28);background:rgba(255,255,255,.045);
+  font:600 14px/1 var(--sans);color:var(--cream);white-space:nowrap}
+.chip.gold{border-color:rgba(232,182,76,.55);color:var(--gold2);background:rgba(232,182,76,.09)}
+.chip.solid{background:var(--gold);color:#10222b;border:none;font-weight:800}
+.sub{font:400 17px/1.55 var(--sans);color:rgba(245,239,225,.78)}
+.small{font:400 14px/1.5 var(--sans);color:rgba(245,239,225,.6)}
+.label{font:800 11.5px/1 var(--sans);letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.rule{position:absolute;height:2px;background:linear-gradient(90deg,var(--gold),rgba(232,182,76,0))}
+.stamp{display:inline-block;padding:11px 28px;border:2px solid var(--red);border-radius:7px;
+  color:#ff9587;font:700 30px/1 var(--serif);letter-spacing:.15em;
+  box-shadow:inset 0 0 0 1px rgba(212,72,59,.35), 0 0 24px rgba(212,72,59,.18);background:rgba(212,72,59,.06)}
+.quote{position:absolute;font:700 italic 19px/1.55 var(--serif);color:rgba(245,239,225,.9)}
+
+/* ---------- Adegan: Pembuka ---------- */
+#sc-intro .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sc-intro .logo{width:132px;height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
+#sc-intro .kicker{margin-top:26px}
+#sc-intro h1{font:900 118px/.98 var(--serif);letter-spacing:.02em;color:var(--cream);margin-top:14px}
+#sc-intro h1 .l2{display:block;font-size:57px;font-weight:700;letter-spacing:.14em;margin-top:10px}
+#sc-intro .rule{position:relative;width:230px;margin:26px 0 20px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#sc-intro .sub{max-width:680px;text-align:center}
+.ghost{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  font:900 340px/1 var(--serif);letter-spacing:.08em;color:transparent;
+  -webkit-text-stroke:1.5px rgba(232,182,76,.13);z-index:-1}
+
+/* ---------- Adegan: Asal Usul Nama ---------- */
+#sc-nama .cards{position:absolute;left:0;right:0;top:212px;height:190px}
+#sc-nama .card{position:absolute;top:0;width:340px;height:186px;border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#sc-nama .cardA{left:226px}
+#sc-nama .cardB{left:714px}
+#sc-nama .word{font:900 64px/1 var(--serif);letter-spacing:.04em}
+#sc-nama .cardA .word{color:var(--gold2)}
+#sc-nama .cardB .word{color:var(--aqua)}
+#sc-nama .mean{font:600 15.5px/1 var(--sans);color:rgba(245,239,225,.72)}
+#sc-nama .flashring{position:absolute;left:640px;top:305px;width:70px;height:70px;margin:-35px 0 0 -35px;
+  border-radius:50%;border:3px solid var(--gold2);opacity:0;
+  box-shadow:0 0 30px rgba(232,182,76,.7), inset 0 0 20px rgba(232,182,76,.4)}
+#sc-nama .result{position:absolute;left:0;right:0;top:252px;text-align:center;
+  font:900 122px/1 var(--serif);letter-spacing:.05em;opacity:0}
+#sc-nama .formula{position:absolute;left:0;right:0;top:404px;text-align:center;
+  font:600 16.5px/1 var(--sans);letter-spacing:.12em;color:rgba(245,239,225,.66);opacity:0}
+#sc-nama .jawa{position:absolute;left:280px;top:472px;width:720px;padding:24px 34px;border-radius:16px;text-align:center}
+#sc-nama .jawa .q{font:700 italic 21px/1.5 var(--serif);color:rgba(245,239,225,.85)}
+#sc-nama .jawa .q em{color:var(--aqua);font-style:italic}
+#sc-nama .jawa .em{margin-top:12px;font:800 24px/1.2 var(--sans);letter-spacing:.16em;color:var(--gold2);text-transform:uppercase}
+
+/* ---------- Adegan: Zaman Mataram ---------- */
+#sc-mataram .coast{position:absolute;left:90px;top:236px;width:1100px;height:270px}
+#sc-mataram .city{position:absolute;top:344px;transform:translate(-50%,0)}
+#sc-mataram .city .dot{display:block;width:14px;height:14px;border-radius:50%;margin:0 auto;
+  background:var(--aqua);box-shadow:0 0 0 5px rgba(87,210,224,.16), 0 0 14px rgba(87,210,224,.5)}
+#sc-mataram .city .ring{position:absolute;left:50%;top:7px;width:14px;height:14px;margin:-7px 0 0 -7px;
+  border-radius:50%;border:2px solid var(--gold);opacity:0}
+#sc-mataram .city .nm{display:block;margin-top:12px;font:600 15.5px/1 var(--sans);color:var(--cream);
+  text-shadow:0 2px 8px rgba(0,0,0,.75);white-space:nowrap;transform:translateX(0)}
+#sc-mataram .city.hero .dot{width:17px;height:17px;background:var(--gold);
+  box-shadow:0 0 0 6px rgba(232,182,76,.18), 0 0 18px rgba(232,182,76,.6)}
+#sc-mataram .city.hero .nm{font-weight:800;font-size:17px;color:var(--gold2)}
+#sc-mataram .bracket{position:absolute;left:11%;top:330px;width:37%;height:106px;
+  border:2px dashed rgba(232,182,76,.9);border-radius:14px;opacity:0;background:rgba(232,182,76,.05)}
+#sc-mataram .bracket-lb{position:absolute;left:11%;top:288px;width:37%;text-align:center;opacity:0}
+#sc-mataram .caption{position:absolute;left:0;right:0;top:592px;text-align:center}
+#sc-mataram .sealbl{position:absolute;left:132px;top:262px;font:600 13px/1 var(--sans);
+  letter-spacing:.32em;color:rgba(87,210,224,.65)}
+
+/* ---------- Adegan: 17 Januari 1678 ---------- */
+#sc-s1678a .datewrap{position:absolute;left:0;right:0;top:44px;text-align:center}
+#sc-s1678a .place{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;
+  background:rgba(245,239,225,.08);border:1px solid rgba(245,239,225,.2);
+  font:800 12px/1 var(--sans);letter-spacing:.28em;color:rgba(245,239,225,.8)}
+#sc-s1678a .ctx{position:absolute;left:0;right:0;top:158px;text-align:center}
+#sc-s1678a .duel{position:absolute;left:0;right:0;top:206px;height:150px}
+#sc-s1678a .opp{position:absolute;top:0;width:400px;height:146px;border-radius:16px;padding:26px 28px}
+#sc-s1678a .oppL{left:110px}
+#sc-s1678a .oppR{left:770px}
+#sc-s1678a .opp .role{font:800 12.5px/1 var(--sans);letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+#sc-s1678a .opp .nm{font:700 31px/1.15 var(--serif);color:var(--cream)}
+#sc-s1678a .vsline{position:absolute;left:639px;top:6px;width:2.5px;height:134px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,var(--red),transparent);transform-origin:center top;transform:scaleY(0)}
+#sc-s1678a .vsdia{position:absolute;left:640px;top:73px;width:18px;height:18px;margin:-9px 0 0 -9px;
+  background:var(--red);transform:rotate(45deg) scale(0);box-shadow:0 0 16px rgba(212,72,59,.8)}
+#sc-s1678a .cause{position:absolute;left:190px;top:396px;width:900px;text-align:center}
+#sc-s1678a .cause .q1{font:700 italic 20px/1.5 var(--serif);color:rgba(245,239,225,.92)}
+#sc-s1678a .cause .q2{margin-top:10px;font:400 15.5px/1.55 var(--sans);color:rgba(245,239,225,.66)}
+#sc-s1678a .clash{position:absolute;left:0;right:0;top:512px;text-align:center;
+  font:800 21px/1.3 var(--sans);color:var(--cream)}
+#sc-s1678a .clash b{color:#ff9587}
+#sc-s1678a .slash{position:absolute;left:-60px;top:352px;width:1420px;height:5px;
+  background:linear-gradient(90deg,transparent,#ff5b4a 10%,#ffd8d2 50%,#ff5b4a 90%,transparent);
+  transform-origin:left center;transform:rotate(-13deg) scaleX(0);
+  box-shadow:0 0 22px rgba(255,90,74,.85);border-radius:3px}
+#sc-s1678a .flash{position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(212,72,59,.34), rgba(212,72,59,.05) 72%)}
+#sc-s1678a .verdict{position:absolute;left:140px;top:574px;width:1000px;padding:20px 30px;border-radius:14px;
+  background:rgba(232,182,76,.08);border:1px solid rgba(232,182,76,.5);text-align:center;
+  font:600 19.5px/1.45 var(--sans);color:rgba(245,239,225,.92);opacity:0}
+#sc-s1678a .verdict b{color:var(--gold2);font-weight:800}
+
+/* ---------- Adegan: 18 Januari 1678 ---------- */
+#sc-s1678b .datewrap{position:absolute;left:0;right:0;top:44px;text-align:center}
+#sc-s1678b .place{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;
+  background:rgba(245,239,225,.08);border:1px solid rgba(245,239,225,.2);
+  font:800 12px/1 var(--sans);letter-spacing:.28em;color:rgba(245,239,225,.8)}
+#sc-s1678b .lead{position:absolute;left:190px;top:150px;width:900px;text-align:center}
+#sc-s1678b .plate{position:absolute;left:360px;top:194px;width:560px;padding:18px 30px 20px;border-radius:16px;text-align:center}
+#sc-s1678b .plate .nm{font:900 45px/1.1 var(--serif);letter-spacing:.03em;color:var(--cream);margin-top:7px}
+#sc-s1678b .plate .rel{margin-top:6px;font:400 15.5px/1 var(--sans);color:rgba(245,239,225,.66)}
+#sc-s1678b .plate .badge{display:inline-block;margin-top:13px;padding:8px 20px;border-radius:999px;
+  background:var(--gold);color:#10222b;font:800 13.5px/1 var(--sans);letter-spacing:.18em}
+#sc-s1678b .mandiri{position:absolute;left:0;right:0;top:394px;text-align:center;
+  font:700 20px/1.3 var(--sans);color:rgba(245,239,225,.92)}
+#sc-s1678b .split-label{position:absolute;left:0;right:0;top:436px;text-align:center;
+  font:700 27px/1 var(--serif);letter-spacing:.1em;color:var(--cream);opacity:0}
+#sc-s1678b .halves{position:absolute;left:430px;top:478px;width:420px;height:112px;opacity:0}
+#sc-s1678b .half{position:absolute;top:0;width:210px;height:112px;border-radius:14px;
+  background:linear-gradient(165deg,#123742,#0d2c36);border:1.5px solid rgba(87,210,224,.5)}
+#sc-s1678b .halfL{left:0}
+#sc-s1678b .halfR{left:210px}
+#sc-s1678b .half .sheen{position:absolute;inset:0;border-radius:12px;opacity:0;
+  background:linear-gradient(165deg,rgba(232,182,76,.28),rgba(232,182,76,.06))}
+#sc-s1678b .fracture{position:absolute;left:202px;top:-2px;width:16px;height:116px;overflow:visible;opacity:0}
+#sc-s1678b .tag{position:absolute;top:606px;width:320px;text-align:center;opacity:0}
+#sc-s1678b .tagL{left:225px}
+#sc-s1678b .tagR{left:735px}
+#sc-s1678b .tag b{display:block;font:800 18.5px/1.2 var(--sans);letter-spacing:.08em}
+#sc-s1678b .tagL b{color:var(--gold2)}
+#sc-s1678b .tagR b{color:var(--aqua)}
+#sc-s1678b .tag span{display:inline-block;margin-top:7px;padding:4px 13px;border-radius:999px;
+  font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(245,239,225,.75);
+  background:rgba(245,239,225,.09);border:1px solid rgba(245,239,225,.18)}
+#sc-s1678b .cap{position:absolute;left:0;right:0;top:672px;text-align:center;
+  font:700 italic 15.5px/1.4 var(--serif);color:rgba(245,239,225,.6)}
+
+/* ---------- Adegan: Wilayah Geografis ---------- */
+#sc-geo .coords{position:absolute;left:80px;top:212px}
+#sc-geo .coords .row{margin-top:9px;font:600 17px/1.5 var(--sans);color:rgba(245,239,225,.9);letter-spacing:.02em}
+#sc-geo .coords .row b{color:var(--gold2);font-weight:800}
+#sc-geo .vr{position:absolute;left:80px;top:300px;width:70px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent)}
+#sc-geo .borderln{position:absolute;left:80px;top:322px;width:540px;text-align:left}
+#sc-geo .blabel{position:absolute;left:80px;top:388px}
+#sc-geo .bchips{position:absolute;left:80px;top:416px;width:540px}
+#sc-geo .bchips .chip{margin:0 10px 10px 0;opacity:0}
+#sc-geo .slabel{position:absolute;left:80px;top:484px;font:400 14px/1 var(--sans);
+  letter-spacing:.06em;color:rgba(245,239,225,.62);opacity:0}
+#sc-geo .schips{position:absolute;left:80px;top:512px;width:545px}
+#sc-geo .schips .chip{margin:0 9px 9px 0;font-size:13.5px;padding:8px 15px;opacity:0}
+#sc-geo .note{position:absolute;left:80px;top:614px;width:530px;
+  font:700 italic 15px/1.5 var(--serif);color:rgba(245,239,225,.58)}
+#sc-geo .mapcard{position:absolute;right:66px;top:132px;width:520px;padding:12px 12px 14px;border-radius:14px;
+  background:rgba(247,244,236,.94);box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(232,182,76,.55);opacity:0;overflow:hidden}
+#sc-geo .mapcard img{display:block;width:100%;height:auto;border-radius:6px;transform-origin:center center}
+
+/* ---------- Adegan: Bujangga Manik ---------- */
+#sc-manik .scroll{position:absolute;left:96px;top:196px;width:270px;height:360px;opacity:0}
+#sc-manik .para{position:absolute;left:436px;top:196px;width:760px}
+#sc-manik .archive{position:absolute;left:436px;top:322px;width:740px;padding:18px 24px;border-radius:14px;
+  border-left:3px solid var(--gold);background:rgba(232,182,76,.07);
+  font:600 16.5px/1.5 var(--sans);color:rgba(245,239,225,.88);opacity:0}
+#sc-manik .archive b{color:var(--gold2);font-weight:800;letter-spacing:.06em}
+#sc-manik .blabel{position:absolute;left:436px;top:414px;opacity:0}
+#sc-manik .river{position:absolute;left:436px;width:760px;opacity:0}
+#sc-manik .riverR1{top:448px}
+#sc-manik .riverR2{top:556px}
+#sc-manik .river .wv{position:absolute;left:0;top:6px;width:118px;height:34px;overflow:visible}
+#sc-manik .river .tx{margin-left:148px}
+#sc-manik .river .rn{font:700 27px/1.1 var(--serif);letter-spacing:.06em;color:var(--cream)}
+#sc-manik .river .rn i{color:var(--aqua);font-style:normal;font-weight:400;font-size:20px;letter-spacing:0}
+#sc-manik .river .rd{margin-top:7px;font:400 14.5px/1.45 var(--sans);color:rgba(245,239,225,.66)}
+
+/* ---------- Adegan: Tanah & Kehidupan ---------- */
+#sc-tanah .land{position:absolute;left:0;top:318px;width:1280px;height:402px}
+#sc-tanah .lchip{position:absolute;opacity:0}
+#sc-tanah .c-plain{left:296px;top:436px;width:320px;justify-content:center}
+#sc-tanah .c-left{left:118px;top:566px;width:310px}
+#sc-tanah .c-slamet{right:110px;top:534px;width:265px}
+#sc-tanah .lchip .chip{width:100%;justify-content:center;text-align:center;white-space:normal;line-height:1.35}
+#sc-tanah .star{position:absolute;left:946px;top:398px;width:22px;height:22px;opacity:0;
+  filter:drop-shadow(0 0 10px rgba(232,182,76,.9))}
+#sc-tanah .c-ibukota{left:668px;top:432px;width:322px;opacity:0}
+#sc-tanah .c-ibukota .chip{width:100%;white-space:normal;line-height:1.4;text-align:center;font-size:13.5px}
+#sc-tanah .climate{position:absolute;left:80px;top:196px;width:452px;height:104px;padding:18px 24px;
+  border-radius:16px;opacity:0;overflow:hidden}
+#sc-tanah .climate .v{margin-top:9px;font:800 21px/1.2 var(--sans);color:var(--cream)}
+#sc-tanah .climate .v b{color:var(--aqua);font-weight:800}
+#sc-tanah .rain{position:absolute;inset:0;pointer-events:none}
+#sc-tanah .rain i{position:absolute;top:-16px;width:1.6px;height:15px;border-radius:2px;
+  background:linear-gradient(180deg,transparent,rgba(87,210,224,.75))}
+#sc-tanah .potensi{position:absolute;left:604px;top:196px;width:600px;opacity:0}
+#sc-tanah .potensi .chips{margin-top:13px}
+#sc-tanah .potensi .chip{margin:0 10px 10px 0;opacity:0;border-color:rgba(232,182,76,.45);color:var(--gold2);background:rgba(232,182,76,.07)}
+
+/* ---------- Adegan: Penutup ---------- */
+#sc-outro .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sc-outro .logo{width:150px;height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.55))}
+#sc-outro .word{margin-top:22px;font:900 96px/1 var(--serif);letter-spacing:.1em}
+#sc-outro .motto{margin-top:22px;padding:10px 26px;border-radius:999px;background:var(--gold);color:#10222b;
+  font:800 14px/1 var(--sans);letter-spacing:.26em}
+#sc-outro .tag{margin-top:24px;font:700 italic 22px/1.4 var(--serif);color:rgba(245,239,225,.85)}
+#sc-outro .tag em{color:var(--aqua);font-style:italic}
+#sc-outro .rule{position:relative;width:300px;margin-top:26px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#sc-outro .src{font:400 14px/1.5 var(--sans);color:rgba(245,239,225,.55);letter-spacing:.05em}
+
+/* ---------- Kontrol ---------- */
+#controls{width:min(1280px, 96vw);display:flex;flex-direction:column;gap:10px}
+#chapters{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+#chapters button{padding:7px 13px;border-radius:999px;border:1px solid rgba(245,239,225,.16);
+  background:rgba(255,255,255,.04);color:rgba(245,239,225,.62);font:600 12.5px/1 var(--sans);
+  letter-spacing:.03em;transition:.18s}
+#chapters button:hover{border-color:rgba(232,182,76,.5);color:var(--gold2)}
+#chapters button.on{background:rgba(232,182,76,.16);border-color:rgba(232,182,76,.7);color:var(--gold2)}
+#ctlRow{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;
+  background:rgba(10,30,40,.75);border:1px solid rgba(245,239,225,.12);backdrop-filter:blur(8px)}
+#ctlRow button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(245,239,225,.2);
+  background:rgba(255,255,255,.06);color:var(--cream);font-size:16px;display:grid;place-items:center;flex:none}
+#ctlRow button:hover{border-color:rgba(232,182,76,.6);color:var(--gold2)}
+#btnPlay{background:var(--gold);border:none;color:#10222b;font-size:15px}
+#btnPlay:hover{background:var(--gold2);color:#10222b}
+#time{font:600 13.5px/1 var(--sans);color:rgba(245,239,225,.75);letter-spacing:.06em;flex:none;
+  font-variant-numeric:tabular-nums}
+#track{position:relative;flex:1;height:26px;cursor:pointer}
+#track .bar{position:absolute;left:0;right:0;top:11px;height:6px;border-radius:4px;background:rgba(245,239,225,.12)}
+#track .fill{position:absolute;left:0;top:11px;height:6px;border-radius:4px;background:linear-gradient(90deg,#c98f2e,var(--gold2));width:0}
+#track .segs{position:absolute;inset:0;display:flex;gap:2px}
+#track .segs i{position:relative;top:11px;height:6px;border-radius:4px;background:rgba(245,239,225,.10);transition:background .15s}
+#track .segs i.on{background:rgba(232,182,76,.4)}
+#track .head{position:absolute;top:6.5px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 3px rgba(232,182,76,.55), 0 2px 8px rgba(0,0,0,.5);left:0;pointer-events:none}
+#track .tip{position:absolute;bottom:32px;padding:6px 11px;border-radius:8px;background:rgba(4,14,20,.95);
+  border:1px solid rgba(245,239,225,.18);font:600 12px/1 var(--sans);color:var(--cream);white-space:nowrap;
+  opacity:0;pointer-events:none;transform:translateX(-50%);transition:opacity .12s}
+#hint{text-align:center;font:400 12px/1 var(--sans);color:rgba(245,239,225,.4);letter-spacing:.04em}
+#hint b{color:rgba(245,239,225,.6);font-weight:600}
+
+body.capture #controls,body.capture #hint{display:none}
+body.capture #viewport{gap:0;background:#000}
+#dbg{position:fixed;left:10px;top:8px;z-index:99;display:none;
+  font:600 13px/1.5 ui-monospace,Consolas,monospace;color:#9fe8c2;
+  background:rgba(1,10,8,.88);border:1px solid #2c5f4a;border-radius:7px;padding:5px 10px}
+body.dbg #dbg{display:block}
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stageWrap">
+    <div id="stage">
+      <div id="bg">
+        <div id="glow1"></div>
+        <div id="glow2"></div>
+        <svg id="contours" viewBox="0 0 1280 720" fill="none" aria-hidden="true">
+          <g stroke="rgba(245,239,225,.07)" stroke-width="1.2">
+            <path d="M-40,120 C160,70 340,160 540,110 S900,50 1120,120 1340,90 1340,90"/>
+            <path d="M-40,200 C180,150 360,240 560,190 S920,130 1140,200 1340,170 1340,170"/>
+            <path d="M-40,560 C200,510 380,600 600,550 S960,490 1180,560 1340,530 1340,530"/>
+            <path d="M-40,640 C220,590 400,680 620,630 S980,570 1200,640 1340,610 1340,610"/>
+          </g>
+          <g stroke="rgba(87,210,224,.05)" stroke-width="1">
+            <path d="M-40,300 C240,260 420,340 660,300 S1020,250 1240,310"/>
+            <path d="M-40,430 C240,390 420,470 660,430 S1020,380 1240,440"/>
+          </g>
+        </svg>
+      </div>
+      <canvas id="motes" width="1280" height="720"></canvas>
+
+      <!-- ===== 1. PEMBUKA ===== -->
+      <section class="scene" id="sc-intro">
+        <div class="ghost">1678</div>
+        <div class="wrap">
+          <img class="logo" src="assets/logo-brebes.png" alt="Lambang Kabupaten Brebes">
+          <div class="kicker">Pemerintah Kabupaten Brebes · Jawa Tengah</div>
+          <h1>SEJARAH<span class="l2 gold-text">KABUPATEN BREBES</span></h1>
+          <div class="rule"></div>
+          <div class="sub">Perjalanan sebuah kabupaten pesisir — dari sebuah nama, menjadi sebuah daerah.</div>
+        </div>
+      </section>
+
+      <!-- ===== 2. ASAL USUL NAMA ===== -->
+      <section class="scene" id="sc-nama">
+        <div class="head center">
+          <div class="kicker">Asal Usul Nama</div>
+          <div class="h2">Dari &ldquo;Bara&rdquo; dan &ldquo;Basah&rdquo;</div>
+        </div>
+        <div class="cards">
+          <div class="card glass cardA"><div class="word">BARA</div><div class="mean">hamparan tanah luas</div></div>
+          <div class="card glass cardB"><div class="word">BASAH</div><div class="mean">banyak mengandung air</div></div>
+        </div>
+        <div class="flashring"></div>
+        <div class="result gold-text">BREBES</div>
+        <div class="formula">&ldquo;bere&rdquo;&nbsp;&nbsp;+&nbsp;&nbsp;&ldquo;besah&rdquo;&nbsp;&nbsp;&rarr;&nbsp;&nbsp;&ldquo;Brebes&rdquo;</div>
+        <div class="jawa glass">
+          <div class="q">Dalam Bahasa Jawa, <em>Brebes</em> utawi <em>mrebes</em> — tansah metu banyune.</div>
+          <div class="em">Selalu Keluar Airnya</div>
+        </div>
+      </section>
+
+      <!-- ===== 3. SEJAK ZAMAN MATARAM ===== -->
+      <section class="scene" id="sc-mataram">
+        <div class="head center">
+          <div class="kicker">Sejak Zaman Mataram</div>
+          <div class="h2">Deretan kota pesisir utara</div>
+        </div>
+        <div class="scenery">
+          <svg class="coast" viewBox="0 0 1100 270" fill="none">
+            <defs>
+              <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b3547"/><stop offset="1" stop-color="#0d3f4e"/>
+              </linearGradient>
+              <linearGradient id="landG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1c4a3e"/><stop offset="1" stop-color="#12332c"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="1100" height="118" fill="url(#seaG)"/>
+            <path d="M0,118 C240,104 470,130 700,114 S980,102 1100,112 L1100,270 L0,270 Z" fill="url(#landG)"/>
+            <path d="M0,118 C240,104 470,130 700,114 S980,102 1100,112" stroke="rgba(245,239,225,.35)" stroke-width="1.6"/>
+            <g stroke="rgba(87,210,224,.4)" stroke-width="2" stroke-linecap="round" fill="none">
+              <path class="wave" d="M20,40 Q80,30 140,40 T260,40 T380,40 T500,40 T620,40 T740,40 T860,40 T980,40 T1100,40" stroke-dasharray="26 20"/>
+              <path class="wave" d="M-20,72 Q50,63 120,72 T260,72 T400,72 T540,72 T680,72 T820,72 T960,72 T1100,72" stroke-dasharray="34 26" opacity=".7"/>
+              <path class="wave" d="M40,100 Q110,92 180,100 T320,100 T460,100 T600,100 T740,100 T880,100 T1020,100" stroke-dasharray="20 16" opacity=".5"/>
+            </g>
+            <g fill="rgba(28,74,62,.55)">
+              <path d="M60,240 q30,-34 60,0 z"/><path d="M300,250 q26,-30 52,0 z"/><path d="M760,244 q30,-32 60,0 z"/>
+            </g>
+          </svg>
+          <div class="sealbl">LAUT JAWA</div>
+          <div class="city" data-x="17%" style="left:17%"><span class="ring"></span><span class="dot"></span><span class="nm">Brebes</span></div>
+          <div class="city" data-x="40%" style="left:40%"><span class="dot"></span><span class="nm">Tegal</span></div>
+          <div class="city" data-x="63%" style="left:63%"><span class="dot"></span><span class="nm">Pemalang</span></div>
+          <div class="city" data-x="86%" style="left:86%"><span class="dot"></span><span class="nm">Pekalongan</span></div>
+          <div class="bracket"></div>
+          <div class="bracket-lb"><span class="chip gold">masih bagian dari Kabupaten Tegal</span></div>
+        </div>
+        <div class="caption sub">Brebes berderet dengan kota tepi pantai lainnya — <b>Pekalongan</b>, <b>Pemalang</b>, dan <b>Tegal</b>.</div>
+      </section>
+
+      <!-- ===== 4. 17 JANUARI 1678 ===== -->
+      <section class="scene" id="sc-s1678a">
+        <div class="datewrap"><span class="stamp">17 JANUARI 1678</span><br><span class="place">JEPARA · JAWA TENGAH</span></div>
+        <div class="ctx sub">Pertemuan <b>Adipati Kerajaan Mataram se-Jawa Tengah</b></div>
+        <div class="duel">
+          <div class="opp glass oppL"><div class="role">ADIPATI TEGAL</div><div class="nm">Arya<br>Martalaya</div></div>
+          <div class="vsline"></div><div class="vsdia"></div>
+          <div class="opp glass oppR"><div class="role">ADIPATI JEPARA</div><div class="nm">Arya<br>Martapura</div></div>
+        </div>
+        <div class="cause">
+          <div class="q1">Tidak setuju dengan penandatanganan naskah kerjasama Amangkurat dengan Belanda —</div>
+          <div class="q2">imbalan tanah-tanah milik Kerajaan Mataram untuk menumpas pemberontakan Trunajaya.</div>
+        </div>
+        <div class="clash">Maka terjadi <b>perang tanding</b> antara kedua adipati.</div>
+        <div class="slash"></div>
+        <div class="flash"></div>
+        <div class="verdict">Peristiwa berdarah ini menjadi <b>awal mula Kabupaten Brebes</b> — dengan Bupati yang berwenang.</div>
+      </section>
+
+      <!-- ===== 5. 18 JANUARI 1678 ===== -->
+      <section class="scene" id="sc-s1678b">
+        <div class="datewrap"><span class="stamp">18 JANUARI 1678</span><br><span class="place">SEHARI KEMUDIAN · JEPARA</span></div>
+        <div class="lead sub">Sri Amangkurat II mengangkat adipati pengganti para adipati yang gugur.</div>
+        <div class="plate glass">
+          <div class="label">Adipati baru</div>
+          <div class="nm">ARYA SURALAYA</div>
+          <div class="rel">adik dari Arya Martalaya</div>
+          <div class="badge">ADIPATI BREBES</div>
+        </div>
+        <div class="mandiri">Kabupaten Brebes dijadikan <b>kabupaten mandiri</b>.</div>
+        <div class="split-label">KADIPATEN TEGAL</div>
+        <div class="halves">
+          <div class="half halfL"><div class="sheen"></div></div>
+          <div class="half halfR"></div>
+          <svg class="fracture" viewBox="0 0 16 116" fill="none">
+            <path pathLength="100" d="M8,0 L3,16 L12,33 L4,52 L11,70 L3,88 L8,116" stroke="#f5efe1" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tag tagL"><b>KABUPATEN BREBES</b><span>Bagian Barat</span></div>
+        <div class="tag tagR"><b>KADIPATEN TEGAL</b><span>Bagian Timur</span></div>
+        <div class="cap">Titimangsa pemecahan Kadipaten Tegal menjadi dua bagian.</div>
+      </section>
+
+      <!-- ===== 6. WILAYAH GEOGRAFIS ===== -->
+      <section class="scene" id="sc-geo">
+        <div class="head">
+          <div class="kicker">Wilayah Geografis</div>
+          <div class="h2">Utara paling barat<br>Jawa Tengah</div>
+        </div>
+        <div class="coords">
+          <div class="label">Koordinat</div>
+          <div class="row"><b>108°41′37,7″ – 109°11′28,92″</b> Bujur Timur</div>
+          <div class="row"><b>6°44′56,5″ – 7°20′51,48″</b> Lintang Selatan</div>
+        </div>
+        <div class="vr"></div>
+        <div class="borderln sub">Berbatasan langsung dengan <b>Provinsi Jawa Barat</b>.</div>
+        <div class="blabel label">Bahasa</div>
+        <div class="bchips">
+          <span class="chip">Jawa Brebes</span><span class="chip gold">Sunda Brebes</span>
+        </div>
+        <div class="slabel">Wilayah berbahasa Sunda:</div>
+        <div class="schips">
+          <span class="chip">Salem</span><span class="chip">Banjarharjo</span><span class="chip">Bantarkawung</span>
+          <span class="chip">Losari</span><span class="chip">Tanjung</span><span class="chip">Kersana</span>
+          <span class="chip">Ketanggungan</span><span class="chip">Larangan</span>
+        </div>
+        <div class="note">&ldquo;Banyak nama tempat berbahasa Sunda — jejak masa lalu wilayah ini bagian dari Sunda.&rdquo;</div>
+        <div class="mapcard"><img src="assets/peta-brebes.jpg" alt="Peta Kabupaten Brebes"></div>
+      </section>
+
+      <!-- ===== 7. BUJANGGA MANIK ===== -->
+      <section class="scene" id="sc-manik">
+        <div class="head">
+          <div class="kicker">Naskah Kuno</div>
+          <div class="h2">Bujangga Manik</div>
+        </div>
+        <svg class="scroll" viewBox="0 0 270 360" fill="none">
+          <rect x="14" y="20" width="242" height="320" rx="10" fill="#efe3c8"/>
+          <rect x="14" y="20" width="242" height="320" rx="10" stroke="#c9b58a" stroke-width="2"/>
+          <rect x="4" y="8" width="34" height="344" rx="17" fill="#e0cfa8" stroke="#c9b58a" stroke-width="2"/>
+          <rect x="232" y="8" width="34" height="344" rx="17" fill="#e0cfa8" stroke="#c9b58a" stroke-width="2"/>
+          <text x="135" y="74" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="21" fill="#5b4a2e">Bujangga Manik</text>
+          <g stroke="#8a7a58" stroke-width="3" stroke-linecap="round" class="lines">
+            <line x1="48" y1="104" x2="222" y2="104"/><line x1="48" y1="126" x2="222" y2="126"/>
+            <line x1="48" y1="148" x2="196" y2="148"/><line x1="48" y1="176" x2="222" y2="176"/>
+            <line x1="48" y1="198" x2="222" y2="198"/><line x1="48" y1="220" x2="184" y2="220"/>
+            <line x1="48" y1="248" x2="222" y2="248"/><line x1="48" y1="270" x2="222" y2="270"/>
+            <line x1="48" y1="292" x2="206" y2="292"/>
+          </g>
+        </svg>
+        <div class="para sub">Perjalanan <b>Prabu Bujangga Manik</b> — pendeta Hindu Sunda yang mengunjungi tempat-tempat suci agama Hindu di Jawa dan Bali, pada awal abad ke-16.</div>
+        <div class="archive">Disimpan di Perpustakaan <b>Bodleian, Oxford University</b>, Inggris — sejak tahun <b>1627</b>.</div>
+        <div class="blabel label">Batas timur Kerajaan Sunda</div>
+        <div class="river riverR1">
+          <svg class="wv" viewBox="0 0 118 34" fill="none"><path class="wpath" d="M2,17 Q16,6 30,17 T58,17 T86,17 T114,17" stroke="#57d2e0" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <div class="tx"><div class="rn">Ci Pamali <i>/ Ci Pemali</i></div>
+          <div class="rd">kini <b>Kali Brebes</b> atau <b>Kali Pemali</b> — melintasi pusat kota Brebes.</div></div>
+        </div>
+        <div class="river riverR2">
+          <svg class="wv" viewBox="0 0 118 34" fill="none"><path class="wpath" d="M2,17 Q16,28 30,17 T58,17 T86,17 T114,17" stroke="#57d2e0" stroke-width="3.4" stroke-linecap="round"/></svg>
+          <div class="tx"><div class="rn">Ci Serayu</div>
+          <div class="rd">kini dikenal sebagai <b>Kali Serayu</b> di Jawa Tengah.</div></div>
+        </div>
+      </section>
+
+      <!-- ===== 8. TANAH & KEHIDUPAN ===== -->
+      <section class="scene" id="sc-tanah">
+        <div class="head">
+          <div class="kicker">Tanah &amp; Kehidupan</div>
+          <div class="h2">Dataran luas yang berair</div>
+        </div>
+        <div class="climate glass">
+          <div class="label">Iklim tropis</div>
+          <div class="v">Curah hujan rata-rata <b>18,94 mm</b> / bulan</div>
+          <div class="rain"></div>
+        </div>
+        <div class="potensi">
+          <div class="label">Potensi pertanian</div>
+          <div class="chips">
+            <span class="chip">Padi</span><span class="chip">Hortikultura</span><span class="chip">Perkebunan</span>
+            <span class="chip">Perikanan</span><span class="chip">Peternakan</span>
+          </div>
+        </div>
+        <svg class="land" viewBox="0 0 1280 402" fill="none">
+          <defs>
+            <linearGradient id="landSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c3243"/><stop offset="1" stop-color="#0a2836"/>
+            </linearGradient>
+            <linearGradient id="plainG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1b4a3d"/><stop offset="1" stop-color="#153c33"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="1280" height="86" fill="url(#landSky)"/>
+          <g stroke="rgba(87,210,224,.35)" stroke-width="2" stroke-linecap="round" fill="none">
+            <path class="wave" d="M30,26 Q90,17 150,26 T270,26 T390,26 T510,26 T630,26 T750,26 T870,26 T990,26 T1110,26 T1230,26" stroke-dasharray="26 20"/>
+            <path class="wave" d="M-10,58 Q60,49 130,58 T270,58 T410,58 T550,58 T690,58 T830,58 T970,58 T1110,58 T1250,58" stroke-dasharray="34 26" opacity=".65"/>
+          </g>
+          <path d="M0,86 C300,78 620,94 900,84 S1180,78 1280,84 L1280,402 L0,402 Z" fill="url(#plainG)"/>
+          <g stroke="rgba(245,239,225,.10)" stroke-width="1.4">
+            <path d="M0,150 H1280"/><path d="M0,205 H1280"/><path d="M0,260 H1280"/>
+          </g>
+          <g fill="#123329" opacity=".9">
+            <path d="M0,402 L0,300 L90,236 L170,282 L262,196 L350,268 L430,232 L520,318 L560,402 Z"/>
+          </g>
+          <g fill="#0d2c34">
+            <path d="M700,402 L820,286 L900,330 L1010,180 L1076,120 L1150,196 L1230,150 L1280,196 L1280,402 Z"/>
+          </g>
+          <g fill="#0a242c">
+            <path d="M0,402 L0,352 L140,300 L300,352 L470,320 L620,376 L760,340 L900,390 L1040,350 L1180,396 L1280,368 L1280,402 Z"/>
+          </g>
+          <g fill="rgba(245,239,225,.5)">
+            <path d="M1076,120 l10,20 -20,0 z" fill="#e8dfc9"/>
+          </g>
+        </svg>
+        <div class="lchip c-plain"><span class="chip">Dataran rendah — sebagian besar wilayah</span></div>
+        <div class="lchip c-left"><span class="chip">Gunung Pojok Tiga &amp; Gunung Kumbang <small style="opacity:.65">· barat daya</small></span></div>
+        <div class="lchip c-slamet"><span class="chip">Gunung Slamet <small style="opacity:.65">· tenggara</small></span></div>
+        <svg class="star" viewBox="0 0 24 24" fill="#e8b64c"><path d="M12 1.6l3.1 6.4 7 .9-5.1 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L2.9 8.9l7-.9z"/></svg>
+        <div class="c-ibukota"><span class="chip gold">Kota Brebes di timur laut — bersebelahan dengan Kota Tegal, kedua kota menyatu</span></div>
+      </section>
+
+      <!-- ===== 9. PENUTUP ===== -->
+      <section class="scene" id="sc-outro">
+        <div class="wrap">
+          <img class="logo" src="assets/logo-brebes.png" alt="Lambang Kabupaten Brebes">
+          <div class="word gold-text">BREBES</div>
+          <div class="motto">MANCESTI WICARA EBAHING MULYA</div>
+          <div class="tag">&laquo; mrebes &raquo; — <em>selalu keluar airnya</em>.</div>
+          <div class="rule"></div>
+          <div class="src">Sumber: brebeskab.go.id — Sejarah Kabupaten Brebes</div>
+        </div>
+      </section>
+
+      <div id="grain"></div>
+      <div id="vig"></div>
+    </div>
+  </div>
+
+  <div id="dbg">t=0.00</div>
+  <div id="controls">
+    <div id="chapters"></div>
+    <div id="ctlRow">
+      <button id="btnPlay" title="Putar / jeda (Spasi)">❚❚</button>
+      <button id="btnRestart" title="Ulang dari awal (R)">↺</button>
+      <span id="time">00:00 / 00:00</span>
+      <div id="track" title="Klik untuk pindah waktu">
+        <div class="bar"></div><div class="fill"></div>
+        <div class="segs"></div>
+        <div class="head"></div>
+        <div class="tip"></div>
+      </div>
+      <button id="btnFs" title="Layar penuh (F)">⛶</button>
+    </div>
+  </div>
+  <div id="hint"><b>Spasi</b> jeda/putar · <b>← →</b> geser 5 detik · <b>R</b> ulang · <b>F</b> layar penuh</div>
+</div>
+
+<script>
+"use strict";
+/* ================= Mesin timeline ================= */
+const E = {
+  linear: x => x,
+  outCubic: x => 1 - Math.pow(1 - x, 3),
+  outQuint: x => 1 - Math.pow(1 - x, 5),
+  outExpo: x => x >= 1 ? 1 : 1 - Math.pow(2, -9 * x),
+  inCubic: x => x * x * x,
+  inOutCubic: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  outBack: x => { const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+};
+function tw(t, t0, t1, a = 0, b = 1, e = E.outCubic) {
+  if (t <= t0) return a;
+  if (t >= t1) return b;
+  return a + (b - a) * e((t - t0) / (t1 - t0));
+}
+/* masuk+keluar generik: opacity & transform (translate/scale/rotate) */
+function fx(el, t, i0, i1, o = {}) {
+  if (!el) return;
+  const p = tw(t, i0, i1, 0, 1, o.e || E.outCubic);
+  const q = (o.out0 != null) ? tw(t, o.out0, o.out1 != null ? o.out1 : o.out0 + .5, 1, 0, E.inCubic) : 1;
+  const inv = 1 - p;
+  const x = (o.x || 0) * inv, y = (o.y || 0) * inv;
+  const s = (o.s != null) ? o.s + (1 - o.s) * p : 1;
+  let tr = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;
+  if (o.rot) tr += ` rotate(${(o.rot * p).toFixed(2)}deg)`;
+  tr += ` scale(${s.toFixed(3)})`;
+  el.style.opacity = (p * q).toFixed(3);
+  el.style.transform = tr;
+}
+function lerpRGBA(a, b, p) {
+  const m = (i) => Math.round(a[i] + (b[i] - a[i]) * p);
+  return `rgba(${m(0)},${m(1)},${m(2)},${(a[3] + (b[3] - a[3]) * p).toFixed(3)})`;
+}
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ================= Adegan ================= */
+const OVERLAP = 0.55;
+const SCENES = [
+  { id: 'intro',   name: 'Pembuka',        dur: 6.5  },
+  { id: 'nama',    name: 'Asal Usul Nama', dur: 10.5 },
+  { id: 'mataram', name: 'Zaman Mataram',  dur: 8.5  },
+  { id: 's1678a',  name: '17 Januari 1678', dur: 11  },
+  { id: 's1678b',  name: '18 Januari 1678', dur: 11  },
+  { id: 'geo',     name: 'Wilayah Geografis', dur: 11 },
+  { id: 'manik',   name: 'Bujangga Manik', dur: 10   },
+  { id: 'tanah',   name: 'Tanah & Ekonomi', dur: 11.5 },
+  { id: 'outro',   name: 'Penutup',        dur: 8    },
+];
+{
+  let acc = 0;
+  SCENES.forEach((s, i) => {
+    s.start = acc;
+    s.el = document.getElementById('sc-' + s.id);
+    acc += s.dur - (i < SCENES.length - 1 ? OVERLAP : 0);
+    if (i === SCENES.length - 1) s.noExit = true;
+  });
+  var TOTAL = acc; /* 83,6 detik */
+}
+
+/* ---------- Adegan 1: Pembuka ---------- */
+function renderIntro(t, s) {
+  const w = $('.wrap', s.el);
+  fx($('.logo', s.el), t, .35, 1.3, { y: -26, s: .82, e: E.outBack });
+  const k = $('.kicker', s.el);
+  const pk = tw(t, .8, 1.7, 0, 1, E.outCubic);
+  k.style.opacity = pk.toFixed(3);
+  k.style.letterSpacing = (0.62 - .28 * pk).toFixed(3) + 'em';
+  k.style.transform = `translateY(${((1 - pk) * 16).toFixed(1)}px)`;
+  fx($('h1', s.el), t, 1.15, 2.15, { y: 42 });
+  fx($('#sc-intro .rule', s.el), t, 2.0, 2.8, { s: .4 });
+  $('#sc-intro .rule', s.el).style.transformOrigin = 'center';
+  fx($('#sc-intro .sub', s.el), t, 2.55, 3.5, { y: 22 });
+  fx($('.ghost', s.el), t, 2.9, 4.2, { s: .92, e: E.outQuint });
+  /* drift halus */
+  w.style.transform = `translateY(${(Math.sin(t * .5) * 4).toFixed(2)}px)`;
+}
+
+/* ---------- Adegan 2: Asal Usul Nama ---------- */
+function renderNama(t, s) {
+  fx($('.head', s.el), t, .3, 1.15, { y: 30 });
+  const cA = $('.cardA', s.el), cB = $('.cardB', s.el);
+  fx(cA, t, 1.0, 1.9, { y: 60, s: .9 });
+  fx(cB, t, 1.55, 2.45, { y: 60, s: .9 });
+  /* merge ke tengah lalu menyusut */
+  const mg = tw(t, 3.2, 4.15, 0, 1, E.inOutCubic);
+  const dim = tw(t, 3.55, 4.2, 1, 0, E.inCubic);
+  cA.style.transform += ` translateX(${(mg * 314).toFixed(1)}px)`;
+  cB.style.transform += ` translateX(${(-mg * 314).toFixed(1)}px)`;
+  cA.style.opacity = (parseFloat(cA.style.opacity || 0) * dim).toFixed(3);
+  cB.style.opacity = (parseFloat(cB.style.opacity || 0) * dim).toFixed(3);
+  /* kilatan cincin */
+  const fr = $('.flashring', s.el);
+  const rp = tw(t, 3.95, 4.75, 0, 1, E.outExpo);
+  fr.style.opacity = (rp > 0 && rp < 1 ? (1 - rp) * .95 : 0).toFixed(3);
+  fr.style.transform = `scale(${(.3 + rp * 3.4).toFixed(3)})`;
+  /* hasil */
+  fx($('.result', s.el), t, 4.05, 5.0, { s: .62, y: 14, e: E.outBack });
+  fx($('.formula', s.el), t, 4.95, 5.65, { y: 16 });
+  fx($('.jawa', s.el), t, 5.85, 6.9, { y: 34 });
+  const em = $('.jawa .em', s.el);
+  fx(em, t, 7.0, 7.7, { y: 10, s: .92, e: E.outBack });
+}
+
+/* ---------- Adegan 3: Zaman Mataram ---------- */
+function renderMataram(t, s) {
+  fx($('.head', s.el), t, .3, 1.15, { y: 30 });
+  fx($('.scenery', s.el), t, .55, 1.4, { y: 26 });
+  /* gelombang: geser dashoffset (deterministik) */
+  $$('.wave', s.el).forEach((p, i) => {
+    p.style.strokeDashoffset = (-t * (26 + i * 7)).toFixed(1);
+  });
+  const cities = $$('.city', s.el);
+  const times = [1.4, 1.9, 2.4, 2.9];
+  cities.forEach((c, i) => {
+    const p = tw(t, times[i], times[i] + .55, 0, 1, E.outBack);
+    c.style.opacity = clamp(p, 0, 1).toFixed(3);
+    c.style.transform = `translate(-50%, ${((1 - p) * 16).toFixed(1)}px) scale(${(.55 + .45 * p).toFixed(3)})`;
+    /* denyut cincin emas pada Brebes */
+    const ring = $('.ring', c);
+    if (ring) {
+      const ph = ((t - times[i]) * .85) % 1;
+      const on = t > times[i] + .5 ? 1 : 0;
+      ring.style.opacity = (on * .8 * (1 - ph)).toFixed(3);
+      ring.style.transform = `scale(${(1 + ph * 2.6).toFixed(3)})`;
+    }
+  });
+  fx($('.bracket', s.el), t, 3.6, 4.45, { s: .96 });
+  fx($('.bracket-lb', s.el), t, 4.2, 5.0, { y: -14 });
+  fx($('.caption', s.el), t, 5.3, 6.2, { y: 24 });
+}
+
+/* ---------- Adegan 4: 17 Januari 1678 ---------- */
+function renderS1678a(t, s) {
+  fx($('.datewrap', s.el), t, .3, 1.2, { y: -30, s: .9, rot: -3, e: E.outBack });
+  fx($('.ctx', s.el), t, 1.0, 1.85, { y: 18 });
+  fx($('.oppL', s.el), t, 1.8, 2.7, { x: -60, y: 10 });
+  fx($('.oppR', s.el), t, 2.0, 2.9, { x: 60, y: 10 });
+  const vl = $('.vsline', s.el);
+  vl.style.transform = `scaleY(${tw(t, 2.7, 3.25, 0, 1, E.outCubic).toFixed(3)})`;
+  const vd = $('.vsdia', s.el);
+  const vp = tw(t, 3.0, 3.5, 0, 1, E.outBack);
+  vd.style.transform = `rotate(45deg) scale(${vp.toFixed(3)})`;
+  fx($('.cause', s.el), t, 3.45, 4.5, { y: 26 });
+  fx($('.clash', s.el), t, 5.4, 6.15, { y: 20, s: .96 });
+  /* tebasan merah + kilat */
+  const sl = $('.slash', s.el);
+  const sp = tw(t, 6.0, 6.6, 0, 1, E.outQuint);
+  const so = tw(t, 6.9, 7.45, 1, 0, E.inCubic);
+  sl.style.transform = `rotate(-13deg) scaleX(${sp.toFixed(3)})`;
+  sl.style.opacity = (sp > 0 ? so : 0).toFixed(3);
+  const fl = $('.flash', s.el);
+  fl.style.opacity = (tw(t, 6.0, 6.35, 0, 1, E.outCubic) * tw(t, 6.4, 7.3, 1, 0, E.inCubic)).toFixed(3);
+  fx($('.verdict', s.el), t, 7.05, 8.05, { y: 30, s: .97 });
+}
+
+/* ---------- Adegan 5: 18 Januari 1678 ---------- */
+function renderS1678b(t, s) {
+  fx($('.datewrap', s.el), t, .3, 1.2, { y: -30, s: .9, rot: -3, e: E.outBack });
+  fx($('.lead', s.el), t, 1.0, 1.9, { y: 20 });
+  fx($('.plate', s.el), t, 1.95, 2.9, { y: 40, s: .95 });
+  fx($('.plate .badge', s.el), t, 2.7, 3.35, { y: 12, s: .7, e: E.outBack });
+  fx($('.mandiri', s.el), t, 3.45, 4.25, { y: 18 });
+  /* pembelahan Kadipaten Tegal */
+  fx($('.split-label', s.el), t, 4.5, 5.3, { y: 16 });
+  fx($('.halves', s.el), t, 4.4, 5.2, { y: 26, s: .92 });
+  const sep = tw(t, 5.6, 6.6, 0, 1, E.outQuint);
+  const hL = $('.halfL', s.el), hR = $('.halfR', s.el);
+  hL.style.transform = `translateX(${(-152 * sep).toFixed(1)}px)`;
+  hR.style.transform = `translateX(${(152 * sep).toFixed(1)}px)`;
+  /* separuh kiri berubah emas */
+  const gp = tw(t, 5.7, 6.5, 0, 1, E.inOutCubic);
+  hL.style.background = lerpRGBA([18, 55, 66, 1], [58, 46, 20, 1], gp);
+  hL.style.borderColor = lerpRGBA([87, 210, 224, .5], [232, 182, 76, .85], gp);
+  $('.sheen', hL).style.opacity = (gp * .9).toFixed(3);
+  /* retakan lalu pudar saat terbelah */
+  const fr = $('.fracture', s.el);
+  const fp = tw(t, 5.2, 5.65, 0, 1, E.outCubic);
+  fr.style.opacity = (fp * tw(t, 5.9, 6.35, 1, 0, E.inCubic)).toFixed(3);
+  const fpath = $('path', fr);
+  fpath.style.strokeDasharray = '100';
+  fpath.style.strokeDashoffset = ((1 - fp) * 100).toFixed(1);
+  const lb = $('.split-label', s.el);
+  lb.style.opacity = (parseFloat(lb.style.opacity || 0) * tw(t, 5.7, 6.2, 1, 0, E.inCubic)).toFixed(3);
+  fx($('.tagL', s.el), t, 6.35, 7.1, { y: 22, s: .9 });
+  fx($('.tagR', s.el), t, 6.5, 7.25, { y: 22, s: .9 });
+  fx($('.cap', s.el), t, 7.35, 8.1, { y: 18 });
+}
+
+/* ---------- Adegan 6: Wilayah Geografis ---------- */
+function renderGeo(t, s) {
+  fx($('.head', s.el), t, .3, 1.2, { y: 30 });
+  fx($('.mapcard', s.el), t, .8, 1.8, { x: 70, y: 18, s: .96 });
+  const img = $('.mapcard img', s.el);
+  img.style.transform = `scale(${(1 + .07 * tw(t, .8, 11, 0, 1, E.linear)).toFixed(4)})`;
+  fx($('.coords', s.el), t, 1.4, 2.4, { y: 24 });
+  fx($('.vr', s.el), t, 2.6, 3.2, { s: .3 });
+  $('.vr', s.el).style.transformOrigin = 'left center';
+  fx($('.borderln', s.el), t, 2.85, 3.65, { y: 18 });
+  fx($('.blabel', s.el), t, 3.7, 4.3, { y: 14 });
+  $$('.bchips .chip', s.el).forEach((c, i) => fx(c, t, 3.95 + i * .35, 4.55 + i * .35, { y: 16, s: .85, e: E.outBack }));
+  fx($('.slabel', s.el), t, 4.85, 5.4, { y: 12 });
+  $$('.schips .chip', s.el).forEach((c, i) => fx(c, t, 5.05 + i * .17, 5.6 + i * .17, { y: 14, s: .8, e: E.outBack }));
+  fx($('.note', s.el), t, 6.9, 7.7, { y: 18 });
+}
+
+/* ---------- Adegan 7: Bujangga Manik ---------- */
+function renderManik(t, s) {
+  fx($('.head', s.el), t, .3, 1.2, { y: 30 });
+  const sc = $('.scroll', s.el);
+  fx(sc, t, .8, 1.8, { y: 34, s: .92, rot: -2.5 });
+  $$('.lines line', s.el).forEach((ln, i) => {
+    const p = tw(t, 1.6 + i * .12, 2.15 + i * .12, 0, 1, E.outCubic);
+    ln.style.transformBox = 'fill-box';
+    ln.style.transformOrigin = 'left center';
+    ln.style.transform = `scaleX(${p.toFixed(3)})`;
+  });
+  fx($('.para', s.el), t, 1.6, 2.75, { y: 26 });
+  fx($('.archive', s.el), t, 3.0, 4.0, { y: 22, x: -20 });
+  fx($('.blabel', s.el), t, 4.4, 5.0, { y: 14 });
+  [['.riverR1', 5.0, 6.4], ['.riverR2', 6.2, 7.5]].forEach(([sel, a, b]) => {
+    const r = $(sel, s.el);
+    fx(r, t, a, a + .7, { y: 24 });
+    const wp = $('.wpath', r);
+    const L = 150;
+    wp.style.strokeDasharray = L;
+    wp.style.strokeDashoffset = ((1 - tw(t, a + .1, b, 0, 1, E.inOutCubic)) * L).toFixed(1);
+  });
+}
+
+/* ---------- Adegan 8: Tanah & Kehidupan ---------- */
+function renderTanah(t, s) {
+  fx($('.head', s.el), t, .3, 1.2, { y: 30 });
+  fx($('.land', s.el), t, .7, 1.7, { y: 40 });
+  $$('.wave', s.el).forEach((p, i) => {
+    p.style.strokeDashoffset = (-t * (30 + i * 8)).toFixed(1);
+  });
+  fx($('.c-plain', s.el), t, 1.6, 2.4, { y: 20, s: .9, e: E.outBack });
+  fx($('.c-left', s.el), t, 2.6, 3.4, { y: 20, s: .9, e: E.outBack });
+  fx($('.c-slamet', s.el), t, 3.45, 4.25, { y: 20, s: .9, e: E.outBack });
+  fx($('.star', s.el), t, 4.4, 5.0, { s: .2, e: E.outBack });
+  fx($('.c-ibukota', s.el), t, 4.6, 5.4, { y: 18, s: .92 });
+  fx($('.climate', s.el), t, 5.6, 6.45, { x: -40, y: 14 });
+  /* hujan deterministik di kartu iklim */
+  $$('.rain i', s.el).forEach((r, i) => {
+    const y = ((i * 37 + t * 190) % 130) - 18;
+    r.style.transform = `translateY(${y.toFixed(1)}px)`;
+  });
+  fx($('.potensi', s.el), t, 6.6, 7.3, { x: 40, y: 14 });
+  $$('.potensi .chip', s.el).forEach((c, i) => fx(c, t, 7.0 + i * .22, 7.55 + i * .22, { y: 14, s: .8, e: E.outBack }));
+}
+
+/* ---------- Adegan 9: Penutup ---------- */
+function renderOutro(t, s) {
+  fx($('.logo', s.el), t, .4, 1.4, { y: -24, s: .7, e: E.outBack });
+  fx($('.word', s.el), t, 1.1, 2.1, { y: 34, s: .85 });
+  fx($('.motto', s.el), t, 1.9, 2.7, { y: 18, s: .8, e: E.outBack });
+  fx($('.tag', s.el), t, 2.5, 3.5, { y: 18 });
+  fx($('.rule', s.el), t, 3.2, 3.95, { s: .35 });
+  $('.rule', s.el).style.transformOrigin = 'center';
+  fx($('.src', s.el), t, 3.5, 4.5, { y: 14 });
+  const w = $('.wrap', s.el);
+  w.style.transform = `translateY(${(Math.sin(t * .45 + 1) * 4).toFixed(2)}px)`;
+}
+
+const RENDER = {
+  intro: renderIntro, nama: renderNama, mataram: renderMataram,
+  s1678a: renderS1678a, s1678b: renderS1678b, geo: renderGeo,
+  manik: renderManik, tanah: renderTanah, outro: renderOutro,
+};
+
+/* ================= Partikel (gelembung air) ================= */
+const motesCv = $('#motes');
+const mctx = motesCv.getContext('2d');
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const MOTES = (() => {
+  const rnd = mulberry32(1678);
+  const arr = [];
+  for (let i = 0; i < 58; i++) {
+    arr.push({
+      x: rnd() * 1320 - 20, y0: rnd() * 760, r: 1.4 + rnd() * 3.2,
+      sp: 9 + rnd() * 26, sway: .3 + rnd() * .6, amp: 6 + rnd() * 16,
+      ph: rnd() * Math.PI * 2, gold: rnd() < .18, a: .10 + rnd() * .26,
+    });
+  }
+  return arr;
+})();
+function drawMotes(t) {
+  mctx.clearRect(0, 0, 1280, 720);
+  for (const m of MOTES) {
+    const y = 740 - (((m.y0 + t * m.sp) % 780));
+    const x = m.x + Math.sin(t * m.sway + m.ph) * m.amp;
+    const twk = .75 + .25 * Math.sin(t * .9 + m.ph * 3);
+    mctx.beginPath();
+    mctx.arc(x, y, m.r, 0, Math.PI * 2);
+    mctx.fillStyle = m.gold
+      ? `rgba(232,182,76,${(m.a * twk).toFixed(3)})`
+      : `rgba(120,220,235,${(m.a * twk).toFixed(3)})`;
+    mctx.fill();
+  }
+}
+
+/* ================= Render utama ================= */
+const glow1 = $('#glow1'), glow2 = $('#glow2'), contours = $('#contours');
+let time = 0, playing = true, ready = false;
+
+function renderFrame() {
+  const t = time;
+  glow1.style.transform = `translate(${(Math.sin(t * .21) * 34).toFixed(1)}px, ${(Math.cos(t * .16) * 20).toFixed(1)}px)`;
+  glow2.style.transform = `translate(${(Math.cos(t * .18) * 30).toFixed(1)}px, ${(Math.sin(t * .14) * 22).toFixed(1)}px)`;
+  contours.style.transform = `translateY(${(Math.sin(t * .25) * 7).toFixed(2)}px)`;
+  drawMotes(t);
+
+  for (const s of SCENES) {
+    const lt = t - s.start;
+    const active = lt >= 0 && lt <= s.dur;
+    if (!active) {
+      if (s.el.style.visibility !== 'hidden') { s.el.style.visibility = 'hidden'; s.el.style.opacity = '0'; }
+      continue;
+    }
+    s.el.style.visibility = 'visible';
+    /* Crossfade asimetris: adegan lalu habis lebih dulu, adegan baru menyusul —
+       mencegah dua elemen posisi sama (mis. stempel tanggal) terekspos ganda. */
+    const fin = tw(lt, .26, .73, 0, 1, E.outCubic);
+    const fout = s.noExit ? 1 : tw(lt, s.dur - OVERLAP, s.dur - OVERLAP + .26, 1, 0, E.inCubic);
+    s.el.style.opacity = (fin * fout).toFixed(3);
+    const p = clamp(lt / s.dur, 0, 1);
+    s.el.style.transform = `translateY(${(7 - 14 * p).toFixed(2)}px) scale(${(1 + .018 * p).toFixed(4)})`;
+    RENDER[s.id](lt, s);
+  }
+  if (DBG) {
+    const act = [];
+    for (const s of SCENES) {
+      if (s.el.style.visibility !== 'hidden' && parseFloat(s.el.style.opacity || 0) > .04)
+        act.push(s.id + ':' + s.el.style.opacity);
+    }
+    dbgEl.textContent = `t=${time.toFixed(2)}  ${act.join(' | ') || '(kosong)'}`;
+  }
+  updateUI();
+}
+
+/* ================= UI kontrol ================= */
+const btnPlay = $('#btnPlay'), btnRestart = $('#btnRestart'), btnFs = $('#btnFs');
+const timeEl = $('#time'), track = $('#track'), fill = $('.fill', track),
+  head = $('.head', track), tip = $('.tip', track), segsWrap = $('.segs', track);
+const chaptersEl = $('#chapters');
+
+const SEGS = SCENES.map((s, i) => {
+  const len = (i < SCENES.length - 1 ? SCENES[i + 1].start : TOTAL) - s.start;
+  const el = document.createElement('i');
+  el.style.flex = `${s.dur} 1 0`;
+  segsWrap.appendChild(el);
+  const b = document.createElement('button');
+  b.textContent = s.name;
+  b.addEventListener('click', () => seek(s.start + .02));
+  chaptersEl.appendChild(b);
+  return { el, b, len, start: s.start };
+});
+
+function fmt(sec) {
+  sec = Math.max(0, sec);
+  const m = Math.floor(sec / 60), ss = Math.floor(sec % 60);
+  return String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+}
+let lastUIIdx = -1;
+function updateUI() {
+  const pct = (time / TOTAL) * 100;
+  fill.style.width = pct + '%';
+  head.style.left = pct + '%';
+  timeEl.textContent = fmt(time) + ' / ' + fmt(TOTAL);
+  let idx = 0;
+  for (let i = 0; i < SCENES.length; i++) if (time >= SCENES[i].start) idx = i;
+  SEGS.forEach((sg, i) => {
+    sg.el.classList.toggle('on', i === idx);
+    sg.b.classList.toggle('on', i === idx);
+  });
+  if (idx !== lastUIIdx) {
+    lastUIIdx = idx;
+    const active = SEGS[idx];
+    tip.textContent = SCENES[idx].name;
+    tip.style.left = ((active.start + active.len / 2) / TOTAL * 100) + '%';
+  }
+}
+function seek(t) {
+  time = clamp(t, 0, TOTAL);
+  renderFrame();
+}
+function setPlaying(v) {
+  playing = v;
+  btnPlay.innerHTML = playing ? '❚❚' : '▶';
+}
+btnPlay.addEventListener('click', () => {
+  if (!playing && time >= TOTAL - .01) time = 0;
+  setPlaying(!playing);
+  renderFrame();
+});
+btnRestart.addEventListener('click', () => { time = 0; setPlaying(true); renderFrame(); });
+btnFs.addEventListener('click', toggleFs);
+function toggleFs() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.getElementById('viewport').requestFullscreen?.();
+}
+/* scrub track */
+let dragging = false;
+function seekFromEvent(e) {
+  const r = track.getBoundingClientRect();
+  const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+  seek(x * TOTAL);
+}
+track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); seekFromEvent(e); });
+track.addEventListener('pointermove', e => {
+  if (dragging) seekFromEvent(e);
+  const r = track.getBoundingClientRect();
+  const x = clamp((e.clientX - r.left) / r.width, 0, 1);
+  tip.style.opacity = '1';
+  let idx = 0;
+  for (let i = 0; i < SCENES.length; i++) if (x * TOTAL >= SCENES[i].start) idx = i;
+  tip.textContent = SCENES[idx].name;
+  tip.style.left = ((SEGS[idx].start + SEGS[idx].len / 2) / TOTAL * 100) + '%';
+});
+track.addEventListener('pointerleave', () => { if (!dragging) tip.style.opacity = '0'; });
+track.addEventListener('pointerup', () => { dragging = false; tip.style.opacity = '0'; });
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); btnPlay.click(); }
+  else if (e.code === 'ArrowRight') seek(time + 5);
+  else if (e.code === 'ArrowLeft') seek(time - 5);
+  else if (e.key === 'r' || e.key === 'R') btnRestart.click();
+  else if (e.key === 'f' || e.key === 'F') toggleFs();
+});
+
+/* ================= Skala stage ================= */
+const params = new URLSearchParams(location.search);
+const CAPTURE = params.has('capture');
+const DBG = CAPTURE && params.has('dbg');
+if (CAPTURE) document.body.classList.add('capture');
+if (DBG) document.body.classList.add('dbg');
+const dbgEl = document.getElementById('dbg');
+const stage = $('#stage'), stageWrap = $('#stageWrap');
+function fit() {
+  let s;
+  if (CAPTURE) s = 1;
+  else {
+    const ctrlH = document.getElementById('controls').offsetHeight + 26;
+    s = Math.min((innerWidth - 36) / 1280, (innerHeight - ctrlH - 36) / 720);
+  }
+  s = Math.max(.2, s);
+  stageWrap.style.width = (1280 * s) + 'px';
+  stageWrap.style.height = (720 * s) + 'px';
+  stage.style.transform = `scale(${s})`;
+}
+addEventListener('resize', fit);
+
+/* ================= Loop ================= */
+let last = performance.now();
+function loop(now) {
+  if (playing && ready) {
+    const dt = Math.min(.08, (now - last) / 1000);
+    time += dt;
+    if (time >= TOTAL) { time = TOTAL; setPlaying(false); }
+    renderFrame();
+  }
+  last = now;
+  requestAnimationFrame(loop);
+}
+
+/* ================= Init ================= */
+async function init() {
+  fit();
+  try {
+    await Promise.all([
+      document.fonts.ready,
+      ...Array.from(document.images).map(im => im.decode?.().catch(() => {})),
+    ]);
+  } catch (_) {}
+  if (CAPTURE) setPlaying(false);
+  if (params.has('t')) time = clamp(parseFloat(params.get('t')) || 0, 0, TOTAL);
+  ready = true;
+  renderFrame();
+  requestAnimationFrame(loop);
+}
+window.__mg = {
+  seek, play: () => setPlaying(true), pause: () => setPlaying(false),
+  get time() { return time; }, duration: TOTAL,
+  scenes: SCENES.map(s => ({ id: s.id, name: s.name, start: s.start, dur: s.dur })),
+};
+init();
+</script>
+</body>
+</html>
