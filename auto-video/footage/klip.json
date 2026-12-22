@@ -439,5 +439,18 @@
   "author": "John Mackintosh / Pexels",
   "license": "Pexels License",
   "url": "https://www.pexels.com/video/sky-at-night-with-milky-way-9940664/"
+ },
+ "ingenuity-dekat": {
+  "repo": "ShrodengerCat/EL--GATTO",
+  "path": "public/media/ingenuity/ingenuity-first-flight.mp4",
+  "in": 20.0,
+  "dur": 8.0,
+  "crop": "560:315:283:180",
+  "grade": "unsharp=5:5:0.5,eq=contrast=1.1:saturation=1.05",
+  "title": "Ingenuity's first flight on Mars, 19 April 2021",
+  "author": "NASA/JPL-Caltech/ASU/MSSS",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/JPL-20210419-TECHf-0001-First%20Video%20of%20NASA%E2%80%99s%20Ingenuity%20Mars%20Helicopter%20in%20Flight",
+  "size": "1120x630"
  }
 }

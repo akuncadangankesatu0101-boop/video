@@ -1,0 +1,188 @@
+{
+ "fire-end": {
+  "repo": "OctopusLian/fyouku",
+  "path": "fyouku/static/video/coverr-sparks-of-bonfire-1573980240958.mp4",
+  "in": 8.6,
+  "dur": 3.2,
+  "grade": "eq=contrast=1.05:saturation=0.92:gamma=0.97",
+  "title": "Sparks of bonfire",
+  "author": "Coverr",
+  "license": "Coverr License",
+  "url": "https://coverr.co/license",
+  "crop": "608:1080:656:0",
+  "size": "1080x1920"
+ },
+ "fire-sparks": {
+  "repo": "OctopusLian/fyouku",
+  "path": "fyouku/static/video/coverr-sparks-of-bonfire-1573980240958.mp4",
+  "in": 0.5,
+  "dur": 3.4,
+  "grade": "eq=contrast=1.05:saturation=0.92:gamma=0.97",
+  "title": "Sparks of bonfire",
+  "author": "Coverr",
+  "license": "Coverr License",
+  "url": "https://coverr.co/license",
+  "crop": "608:1080:656:0",
+  "size": "1080x1920"
+ },
+ "microscope": {
+  "repo": "sonalikulal/datascience",
+  "path": "pexels-edward-jenner-4114797-3840x2160-50fps.mp4",
+  "in": 0.6,
+  "dur": 3.4,
+  "grade": "eq=contrast=1.08:brightness=-0.06:saturation=0.85",
+  "title": "Laboratory microscope (4114797)",
+  "author": "Edward Jenner / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/laboratory-medical-medicine-virus-4114797/",
+  "crop": "1216:2160:1312:0",
+  "size": "1080x1920"
+ },
+ "aurora": {
+  "repo": "Hamido212/kumo-wallpapers",
+  "path": "loops/nasa/nasa-iss-aurora-limb.mp4",
+  "in": 0.0,
+  "dur": 3.4,
+  "grade": "eq=contrast=1.05",
+  "title": "Aurora over Earth's limb from the ISS, Expedition 65",
+  "author": "NASA Johnson Space Center",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+  "crop": "608:1080:656:0",
+  "size": "1080x1920"
+ },
+ "first-step": {
+  "repo": "themaxboucher/2026-NASA-space-apps-challenge",
+  "path": "public/media/apollo11-lm--first-step.mp4",
+  "in": 10.0,
+  "dur": 3.4,
+  "crop": "404:720:400:0",
+  "size": "1080x1920",
+  "grade": "unsharp=5:5:0.4,eq=contrast=1.18:brightness=0.12",
+  "title": "Apollo 11 moonwalk television, 20 July 1969",
+  "author": "NASA",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/Apollo_11_moonwalk_montage_720p"
+ },
+ "webb-cliffs": {
+  "repo": "Hamido212/kumo-wallpapers",
+  "path": "loops/esawebb/esawebb-cosmic-cliffs-pan.mp4",
+  "in": 0.0,
+  "dur": 3.4,
+  "grade": "eq=contrast=1.06:saturation=1.05",
+  "title": "Cosmic Cliffs (Webb)",
+  "author": "NASA, ESA, CSA, STScI",
+  "license": "CC BY 4.0",
+  "url": "https://esawebb.org/videos/weic2205c/",
+  "crop": "608:1080:656:0",
+  "size": "1080x1920"
+ },
+ "servers": {
+  "repo": "Divyesh4683/AWS-Video-Analytics-Streaming-Dashboard",
+  "path": "assets/sample-videos/7140928-uhd_3840_2160_24fps.mp4",
+  "in": 0.2,
+  "dur": 3.4,
+  "grade": "eq=contrast=1.08:gamma=1.15:saturation=0.9",
+  "title": "Server units in a data center",
+  "author": "MrColo / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/close-up-of-a-cpu-7140928/",
+  "crop": "1216:2160:1312:0",
+  "size": "1080x1920"
+ },
+ "night-stars": {
+  "repo": "ArghajitSaha/100DaysofProject",
+  "path": "1st Project/production_id_4911644 (1080p).mp4",
+  "in": 0.6,
+  "dur": 8.0,
+  "grade": "eq=contrast=1.12:brightness=-0.09:saturation=0.9,colorbalance=rm=.04:bm=-.06",
+  "title": "A time-lapse of a night sky",
+  "author": "Dmitry Varennikov / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/a-time-lapse-of-a-night-sky-4911644/",
+  "crop": "608:1080:656:0",
+  "size": "1080x1920"
+ },
+ "film-lyon": {
+  "repo": "languel/mediatheque",
+  "path": "items/la-sortie-de-l-usine-lumiere-a-lyon-i-1895/media.webm",
+  "in": 15.0,
+  "dur": 3.4,
+  "size": "1440x1080",
+  "crop": "1256:942:12:9",
+  "title": "La Sortie de l'Usine Lumière à Lyon (1895)",
+  "author": "Louis Lumière / Institut Lumière",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:La_Sortie_de_l%27Usine_Lumi%C3%A8re_%C3%A0_Lyon_I_1895.webm"
+ },
+ "ingenuity": {
+  "repo": "ShrodengerCat/EL--GATTO",
+  "path": "public/media/ingenuity/ingenuity-first-flight.mp4",
+  "in": 20.0,
+  "dur": 3.4,
+  "crop": "560:315:283:180",
+  "grade": "unsharp=5:5:0.5,eq=contrast=1.1:saturation=1.05",
+  "title": "Ingenuity's first flight on Mars, 19 April 2021",
+  "author": "NASA/JPL-Caltech/ASU/MSSS",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/JPL-20210419-TECHf-0001-First%20Video%20of%20NASA%E2%80%99s%20Ingenuity%20Mars%20Helicopter%20in%20Flight",
+  "size": "840x472"
+ },
+ "jupiter-voyager": {
+  "repo": "Computerization/Deep-Space-Odyssey-Piloting-a-Probe-Across-the-Cosmos",
+  "path": "assets/archive/end-jupiter.mp4",
+  "in": 0,
+  "dur": 2.5,
+  "grade": "eq=contrast=1.08,colorbalance=rm=.05:gm=.01:bm=-.05:rh=.04:bh=-.05",
+  "title": "Voyager 1 approaches Jupiter, 1979 (PIA02855)",
+  "author": "NASA/JPL",
+  "license": "Public domain (NASA)",
+  "url": "https://science.nasa.gov/resource/voyager-blue-movie/",
+  "note": "Enam bingkai asli yang datanya terpotong di sisi kanan dilewati; celahnya diisi peleburan bingkai tetangganya.",
+  "crop": "600:600:0:0",
+  "size": "600x600",
+  "frames": [
+   [
+    0,
+    2
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    7,
+    18
+   ],
+   [
+    20,
+    26
+   ],
+   [
+    28,
+    35
+   ],
+   [
+    37,
+    37
+   ],
+   [
+    39,
+    65
+   ]
+  ]
+ },
+ "city-lights": {
+  "repo": "Hamido212/kumo-wallpapers",
+  "path": "loops/nasa/nasa-iss-night-lights.mp4",
+  "in": 0.0,
+  "dur": 3.4,
+  "grade": "hqdn3d=2:1.5:4:4,eq=gamma=1.5:contrast=1.22:saturation=1.25:brightness=-0.03",
+  "title": "City lights at night from the ISS, Expedition 65",
+  "author": "NASA Johnson Space Center",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/jsc2022m000172_Earth_in_4K_Expedition_65_Edition",
+  "crop": "608:1080:656:0",
+  "size": "1080x1920"
+ }
+}

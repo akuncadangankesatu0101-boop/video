@@ -9,8 +9,8 @@ const Root: React.FC = () => (
     defaultProps={{ data: null as unknown as RenderData }}
     calculateMetadata={async () => {
       const data = (await (await fetch(staticFile("data.json"))).json()) as RenderData;
-      const { bpm, fps, beats } = data.script.metadata;
-      return { props: { data }, durationInFrames: beatsToFrame(beats, bpm, fps), fps };
+      const { bpm, fps, beats, w, h } = data.script.metadata;
+      return { props: { data }, durationInFrames: beatsToFrame(beats, bpm, fps), fps, width: w, height: h };
     }}
   />
 );

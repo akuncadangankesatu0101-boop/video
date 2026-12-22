@@ -98,3 +98,46 @@ describe("SFX dari Auto-Create-Video", () => {
     expect(() => chooseSfx(s, index)).toThrow(/tidak ada/);
   });
 });
+
+describe("Shorts vertikal", () => {
+  const daftar = [
+    { file: "naskah/short-cepat.json", klip: "footage/klip-9x16.json" },
+    { file: "naskah/short-bingkai.json", klip: "footage/klip.json" },
+  ];
+  for (const d of daftar) {
+    const s = ScriptSchema.parse(readJson(join(ROOT, d.file)));
+    const c = readJson<Record<string, ClipSpec>>(join(ROOT, d.klip));
+    it(`${d.file}: 60 detik, 1.440 bingkai, 1080x1920`, () => {
+      const { beats, bpm, fps, w, h, layout } = s.metadata;
+      expect((beats * 60) / bpm).toBe(60);
+      expect(beatsToFrame(beats, bpm, fps)).toBe(1440);
+      expect([w, h]).toEqual([1080, 1920]);
+      expect(layout).not.toBe("film");
+    });
+    it(`${d.file}: klip ada di daftarnya, cukup panjang, dan tidak bertumpuk`, () => {
+      for (const sc of s.scenes) {
+        let end = 0;
+        for (const sh of [...sc.templateData.shots].sort((a, b) => a.at - b.at)) {
+          expect(sh.at, `${sc.id}@${sh.at}`).toBeLessThanOrEqual(end + 1e-6);
+          end = Math.max(end, sh.at + sh.beats);
+          if (sh.clip) {
+            expect(c[sh.clip], `${sc.id}: ${sh.clip}`).toBeTruthy();
+            expect(c[sh.clip].dur + 0.05, `${sc.id}: ${sh.clip}`).toBeGreaterThanOrEqual((sh.beats * 60) / s.metadata.bpm + sh.from);
+          }
+        }
+        expect(end, sc.id).toBeGreaterThanOrEqual(sc.beats - 1e-6);
+      }
+    });
+    it(`${d.file}: semua bahan punya kredit, dan tidak ada bab`, () => {
+      const u = used(s, c, chooseSfx(s, index));
+      for (const x of [...u.video, ...u.foto, ...u.suara]) for (const k of ["title", "author", "license", "url"] as const) expect(x[k], JSON.stringify(x)).toBeTruthy();
+      expect(chapters(s)).toEqual([]);
+    });
+  }
+  it("gaya cepat punya 20 penemuan bernomor dan klip tegak", () => {
+    const s = ScriptSchema.parse(readJson(join(ROOT, "naskah/short-cepat.json")));
+    const c = readJson<Record<string, ClipSpec>>(join(ROOT, "footage/klip-9x16.json"));
+    expect(s.scenes.flatMap((x) => (x.no ? [x.no] : []))).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+    expect(Object.values(c).some((x) => x.size === "1080x1920")).toBe(true);
+  });
+});

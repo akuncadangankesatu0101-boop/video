@@ -20,8 +20,9 @@ const Shot = z.object({
   /** Mulai dan lama tampil, dalam ketukan, dihitung dari awal scene. */
   at: z.number().min(0),
   beats: z.number().positive(),
-  /** full = satu layar; right = menempel di sisi kanan selebar `w`; circle = lensa bundar. */
-  frame: z.enum(["full", "right", "circle"]).default("full"),
+  /** full = satu layar; right = menempel di sisi kanan selebar `w`; circle = lensa bundar;
+   *  card = foto/kartu di tengah (untuk naskah vertikal); window = pita 16:9 (naskah vertikal). */
+  frame: z.enum(["full", "right", "circle", "card", "window"]).default("full"),
   w: z.number().optional(),
   cam: z.tuple([Cam, Cam]).optional(),
   ease: z.enum(["linear", "out", "inout"]).default("linear"),
@@ -130,6 +131,15 @@ export const ScriptSchema = z.object({
     fps: z.literal(24),
     bpm: z.number().positive(),
     beats: z.number().positive(),
+    /** Ukuran bingkai; baku 1920x1080 (film), 1080x1920 untuk Shorts. */
+    w: z.number().int().positive().default(1920),
+    h: z.number().int().positive().default(1080),
+    /** film = tata letak 16:9; vertikal-cepat & vertikal-bingkai = dua gaya Shorts. */
+    layout: z.enum(["film", "vertikal-cepat", "vertikal-bingkai"]).default("film"),
+    /** Paragraf pembuka deskripsi YouTube (bila kosong, dipakai teks film penemuan). */
+    desc: z.array(z.string()).optional(),
+    /** Kata penutup deskripsi, mis. tagar. */
+    tag: z.string().optional(),
   }),
   music: z.object({ start: z.number().min(0), db: z.number(), fadeIn: z.number(), fadeOut: z.number() }),
   scenes: z.array(Scene).min(2),

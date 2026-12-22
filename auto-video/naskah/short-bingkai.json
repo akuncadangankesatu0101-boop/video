@@ -1,0 +1,600 @@
+{
+ "version": "2.0",
+ "metadata": {
+  "title": "From a Spark to a Light-Day Away",
+  "fps": 24,
+  "bpm": 95,
+  "beats": 95,
+  "w": 1080,
+  "h": 1920,
+  "layout": "vertikal-bingkai",
+  "desc": [
+   "From a spark to a light-day away: eight moments that kept pushing the edge further out, in one minute.",
+   "Every picture is real footage, an archive photograph or a document. The voices are original recordings: a song from Paris in 1860, Neil Armstrong on the Moon in 1969, Voyager's plasma waves, Ingenuity's blades on Mars, and the chirp of two black holes colliding (real detector data, pitch raised).",
+   "Every source is credited below. Clips and pictures were cropped and colour-graded."
+  ],
+  "tag": "#history #space #science #shorts"
+ },
+ "music": {
+  "start": 159.0,
+  "db": -0.6,
+  "fadeIn": 0.6,
+  "fadeOut": 3.0
+ },
+ "scenes": [
+  {
+   "id": "spark",
+   "beats": 10,
+   "templateData": {
+    "template": "hook",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 10,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "fire-camp",
+      "cam": [
+       [
+        0.5,
+        0.48,
+        1.0
+       ],
+       [
+        0.5,
+        0.56,
+        1.07
+       ]
+      ],
+      "fadeIn": 0.8,
+      "tag": "Campfire · Pixabay"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "400,000 years ago",
+      "at": 0.5,
+      "until": 10
+     },
+     {
+      "kind": "say",
+      "text": "Someone learns to make fire.",
+      "at": 2.6,
+      "until": 10
+     },
+     {
+      "kind": "note",
+      "text": "Barnham, England",
+      "at": 6.4,
+      "until": 10
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "fire/1345",
+     "at": 2.6,
+     "over": -6
+    },
+    {
+     "name": "wind/2658",
+     "at": 0,
+     "dur": 7,
+     "fadeIn": 1,
+     "fadeOut": 2,
+     "over": -9
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "beats": 12,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 12,
+      "frame": "card",
+      "from": 0,
+      "ease": "inout",
+      "photo": "phonautograph",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.05
+       ]
+      ],
+      "fadeIn": 0.25,
+      "tag": "Phonautogram, 1860 · First Sounds"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1860",
+      "at": 0.3,
+      "until": 12
+     },
+     {
+      "kind": "say",
+      "text": "A machine writes sound down.",
+      "at": 2.0,
+      "until": 12
+     },
+     {
+      "kind": "note",
+      "text": "Nobody heard it again until 2008.",
+      "at": 6.6,
+      "until": 12
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera/1438",
+     "at": 0.1,
+     "over": -6
+    },
+    {
+     "name": "paper/2367",
+     "at": 2.0,
+     "over": -6
+    }
+   ],
+   "recordings": [
+    {
+     "file": "1860-au-clair-de-la-lune.mp3",
+     "at": 1.0,
+     "from": 0.5,
+     "dur": 9.7,
+     "db": -5,
+     "fadeIn": 0.3,
+     "fadeOut": 1.0
+    }
+   ],
+   "duck": [
+    {
+     "at": 0.7,
+     "until": 11.6,
+     "db": -10,
+     "muffle": 0.55
+    }
+   ]
+  },
+  {
+   "id": "step",
+   "beats": 14,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 14,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "first-step",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.02
+       ],
+       [
+        0.5,
+        0.5,
+        1.08
+       ]
+      ],
+      "fadeIn": 0.25,
+      "tag": "Apollo 11 film, 1969 · NASA"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1969",
+      "at": 0.3,
+      "until": 2.4
+     },
+     {
+      "kind": "quote",
+      "text": "That's one small step for man, one giant leap for mankind.",
+      "at": 2.4,
+      "until": 13,
+      "by": "Neil Armstrong"
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/498",
+     "at": 0,
+     "over": 0
+    }
+   ],
+   "recordings": [
+    {
+     "file": "1969-langkah-pertama.m4a",
+     "at": 1.4,
+     "from": 10.85,
+     "dur": 7.2,
+     "db": -5,
+     "fadeIn": 0.1,
+     "fadeOut": 0.6
+    }
+   ],
+   "duck": [
+    {
+     "at": 1.1,
+     "until": 10.5,
+     "db": -9.0,
+     "muffle": 0.5
+    }
+   ]
+  },
+  {
+   "id": "voyager",
+   "beats": 8,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 8,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "jupiter-voyager",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.06
+       ]
+      ],
+      "fadeIn": 0.25,
+      "tag": "Jupiter by Voyager 1, 1979 · NASA"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1977",
+      "at": 0.2,
+      "until": 8
+     },
+     {
+      "kind": "say",
+      "text": "It never stopped. Today it is one light-day away.",
+      "at": 1.8,
+      "until": 8
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/677",
+     "at": 0,
+     "over": 0
+    }
+   ],
+   "recordings": [
+    {
+     "file": "2013-voyager-antarbintang.mp3",
+     "at": 3.4,
+     "from": 15.4,
+     "dur": 0.95,
+     "loop": 3,
+     "db": -4,
+     "fadeIn": 0.05,
+     "fadeOut": 0.35
+    }
+   ],
+   "duck": [
+    {
+     "at": 3.2,
+     "until": 6.6,
+     "db": -10.0,
+     "muffle": 0.5
+    }
+   ]
+  },
+  {
+   "id": "mars",
+   "beats": 12,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 12,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "ingenuity-dekat",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.52,
+        0.52,
+        1.05
+       ]
+      ],
+      "fadeIn": 0.25,
+      "tag": "Ingenuity · NASA/JPL"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "2021",
+      "at": 0.3,
+      "until": 12
+     },
+     {
+      "kind": "say",
+      "text": "The first flight on another world.",
+      "at": 1.8,
+      "until": 12
+     },
+     {
+      "kind": "note",
+      "text": "39 seconds. On board: a piece of the Wright brothers' plane.",
+      "at": 7.2,
+      "until": 12
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "impact/2182",
+     "at": 0,
+     "over": 1
+    }
+   ],
+   "recordings": [
+    {
+     "file": "2021-ingenuity-di-mars.mp3",
+     "at": 4.4,
+     "from": 20,
+     "dur": 4.6,
+     "db": -8,
+     "fadeIn": 0.2,
+     "fadeOut": 0.8
+    }
+   ],
+   "duck": [
+    {
+     "at": 4.2,
+     "until": 9.6,
+     "db": -7.0,
+     "muffle": 0.4
+    }
+   ]
+  },
+  {
+   "id": "gravity",
+   "beats": 12,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 12,
+      "frame": "window",
+      "from": 0,
+      "ease": "linear",
+      "wave": "gw",
+      "fadeIn": 0.4,
+      "tag": "Detector data · LIGO/GWOSC"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "2015",
+      "at": 0.3,
+      "until": 12
+     },
+     {
+      "kind": "say",
+      "text": "Two black holes collide. We hear it.",
+      "at": 2.4,
+      "until": 12
+     },
+     {
+      "kind": "note",
+      "text": "1.3 billion light-years away",
+      "at": 8.4,
+      "until": 12
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/2901",
+     "at": 0,
+     "over": 0
+    }
+   ],
+   "recordings": [
+    {
+     "file": "2015-gw150914-dinaikkan.wav",
+     "at": 3.2,
+     "from": 0,
+     "dur": 2.2,
+     "db": -7,
+     "fadeIn": 0.05,
+     "fadeOut": 0.5
+    }
+   ],
+   "duck": [
+    {
+     "at": 3.0,
+     "until": 6.4,
+     "db": -10.0,
+     "muffle": 0.5
+    }
+   ]
+  },
+  {
+   "id": "webb",
+   "beats": 12,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 12,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "webb-cliffs",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.08
+       ]
+      ],
+      "fadeIn": 0.25,
+      "tag": "Webb · NASA/ESA/CSA"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "2022",
+      "at": 0.3,
+      "until": 12
+     },
+     {
+      "kind": "say",
+      "text": "Almost every speck is a galaxy.",
+      "at": 1.8,
+      "until": 12
+     },
+     {
+      "kind": "note",
+      "text": "Some of this light left 13 billion years ago.",
+      "at": 6.6,
+      "until": 12
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/677",
+     "at": 0,
+     "over": 0
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "beats": 15,
+   "templateData": {
+    "template": "outro",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 8,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "night-trees",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.06
+       ]
+      ],
+      "fadeIn": 1.2,
+      "tag": "Night sky · John Mackintosh, Pexels"
+     },
+     {
+      "at": 8,
+      "beats": 7,
+      "frame": "window",
+      "from": 0,
+      "ease": "inout",
+      "clip": "night-stars",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.05
+       ]
+      ],
+      "fadeIn": 1.2,
+      "tag": "Night sky · Dmitry Varennikov, Pexels"
+     }
+    ],
+    "text": [
+     {
+      "kind": "word",
+      "text": "Every discovery starts the next one.",
+      "at": 0.8,
+      "until": 8.2
+     },
+     {
+      "kind": "word",
+      "text": "What will we find next?",
+      "at": 8.6,
+      "until": 15
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/2901",
+     "at": 0.9,
+     "over": 2
+    },
+    {
+     "name": "wind/2658",
+     "at": 0,
+     "dur": 9,
+     "fadeIn": 1,
+     "fadeOut": 2.5,
+     "over": -11
+    }
+   ]
+  }
+ ]
+}

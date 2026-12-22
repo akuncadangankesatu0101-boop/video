@@ -2,7 +2,13 @@
 
 Satu perintah mengubah naskah JSON menjadi video YouTube 16:9 (1080p, 24 fps) dari footage asli, tanpa narator.
 
-Contoh yang sudah jadi: **400,000 Years of Discovery in 5 Minutes** (`naskah/penemuan.json`).
+Contoh yang sudah jadi:
+
+| Video | Naskah | Bentuk |
+|---|---|---|
+| **400,000 Years of Discovery in 5 Minutes** | `naskah/penemuan.json` | film 16:9, 5 menit |
+| **20 Discoveries in 60 Seconds** | `naskah/short-cepat.json` + `footage/klip-9x16.json` | Shorts vertikal, potongan cepat, 20 kartu penemuan |
+| **From a Spark to a Light-Day Away** | `naskah/short-bingkai.json` | Shorts vertikal, pita 16:9, irama lambat, kutipan bersuara |
 
 ## Menjalankan
 
@@ -15,6 +21,7 @@ npm run video
 ```
 
 Hasilnya di `hasil/`: video MP4, `deskripsi-youtube.txt` (bab dan kredit, tinggal ditempel), dan `KREDIT.md` (semua sumber).
+Setiap naskah menimpa berkas itu; deskripsi kedua Shorts disalin di `hasil/shorts-deskripsi.md`.
 
 | Perintah | Guna |
 |---|---|
@@ -22,12 +29,21 @@ Hasilnya di `hasil/`: video MP4, `deskripsi-youtube.txt` (bab dan kredit, tingga
 | `npm run video -- --mb 200` | berkas akhir lebih besar, mutu lebih tinggi |
 | `npm run video -- --gambar mars@12` | melihat satu bingkai saja (scene@ketukan) di `hasil/gambar/` |
 | `npm run video -- --scene mars,webb` | merender beberapa scene saja |
+| `npm run video -- naskah/short-cepat.json --klip footage/klip-9x16.json` | Shorts vertikal (klip tegak 1080x1920) |
+| `npm run video -- naskah/short-bingkai.json` | Shorts gaya pita; memakai `footage/klip.json` |
 | `npm run studio` | membuka Remotion Studio untuk melihat video di peramban (sesudah `npm run video` pertama) |
 | `npm test` | memeriksa naskah, durasi, kredit, dan pilihan SFX |
 
 Pembuatan penuh pertama perlu sekitar 40 menit di komputer 2 inti: kira-kira 25 menit untuk menggambar dan sisanya untuk menggabungkan. Sesudahnya hanya scene yang berubah yang dirender ulang.
 
 Remotion mengunduh perambannya sendiri. Kalau jaringan memblokir unduhan itu (misalnya di sandbox), Chromium dari paket npm dipakai secara otomatis (Linux x64).
+
+## Dua gaya Shorts
+
+Bentuk bingkai dan tata letak ada di `metadata` naskah: `w`, `h`, dan `layout`. Bawaannya `1920x1080` dengan `layout: "film"`.
+
+- **`vertikal-cepat`** (`src/remotion/VideoVert.tsx`): footage memenuhi layar 1080x1920; foto dokumen tampil sebagai kartu di atas hitam; tahun besar di sepertiga bawah; garis kemajuan 20 titik; potongan keras tiap 4 ketukan dengan kilatan singkat. Klipnya dipotong tegak dari berkas asli (`footage/klip-9x16.json`), bukan dari klip 16:9, supaya tetap tajam.
+- **`vertikal-bingkai`**: footage ditaruh dalam pita 16:9 di tengah layar dengan dua garis rambut; tahun atau kutipan di atas, kalimat di bawah; tanpa garis kemajuan; gambar masuk-keluar perlahan; rekaman asli (suara 1860, Armstrong, Voyager, Ingenuity, LIGO) yang mengecilkan musik.
 
 ## Bagaimana kedua proyek digabung
 

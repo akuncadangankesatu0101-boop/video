@@ -1,0 +1,1242 @@
+{
+ "version": "2.0",
+ "metadata": {
+  "title": "20 Discoveries in 60 Seconds",
+  "fps": 24,
+  "bpm": 95,
+  "beats": 95,
+  "w": 1080,
+  "h": 1920,
+  "layout": "vertikal-cepat",
+  "desc": [
+   "Twenty moments that changed what humans know, in sixty seconds. Real footage and real photographs, one dated card at a time.",
+   "No narrator: the years and one line each carry it, over 'Filaments' and a bed of original sound effects.",
+   "Every clip and photograph is credited below. Clips and pictures were cropped and colour-graded."
+  ],
+  "tag": "#history #science #discovery #shorts"
+ },
+ "music": {
+  "start": 264.0,
+  "db": -1.6,
+  "fadeIn": 0.15,
+  "fadeOut": 1.6
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "beats": 4,
+   "templateData": {
+    "template": "hook",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "clip": "fire-end",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.02
+       ],
+       [
+        0.5,
+        0.5,
+        1.08
+       ]
+      ],
+      "tag": "Sparks of bonfire · Coverr",
+      "dim": 0.16
+     }
+    ],
+    "text": [
+     {
+      "kind": "title",
+      "text": "20|discoveries",
+      "at": 0.15,
+      "until": 4
+     },
+     {
+      "kind": "kicker",
+      "text": "in sixty seconds",
+      "at": 1.2,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/2901",
+     "at": 0.1,
+     "over": 8
+    },
+    {
+     "name": "impact/756",
+     "at": 0.2,
+     "over": 5
+    }
+   ]
+  },
+  {
+   "id": "p01",
+   "no": 1,
+   "label": "Someone learns to make fire.",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.045
+       ]
+      ],
+      "tag": "Sparks of bonfire · Coverr",
+      "flash": 0.16,
+      "clip": "fire-sparks"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "400,000 years ago",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Someone learns to make fire.",
+      "at": 0.5,
+      "until": 4
+     },
+     {
+      "kind": "note",
+      "text": "Barnham, England",
+      "at": 2.4,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "fire/1345",
+     "at": 0.9,
+     "over": 3
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "no": 2,
+   "label": "The oldest picture story we ",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Tracing · Oktaviana et al., Nature (2024)",
+      "flash": 0,
+      "photo": "karampuang"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "51,200 years ago",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "The oldest picture story we know.",
+      "at": 0.5,
+      "until": 4
+     },
+     {
+      "kind": "note",
+      "text": "Leang Karampuang, Sulawesi",
+      "at": 2.4,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera/1438",
+     "at": 0,
+     "over": -5
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "no": 3,
+   "label": "It is not a poem. It is barl",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Clay tablet · The Met",
+      "flash": 0,
+      "photo": "cuneiform"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "3100 BCE",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "It is not a poem. It is barley.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "paper/2367",
+     "at": 0,
+     "over": -5
+    }
+   ]
+  },
+  {
+   "id": "p04",
+   "no": 4,
+   "label": "Ideas can be copied by machi",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.45,
+        1.0
+       ],
+       [
+        0.52,
+        0.45,
+        1.07
+       ]
+      ],
+      "tag": "Gutenberg Bible · Jossi2, Commons",
+      "flash": 0,
+      "photo": "gutenberg",
+      "dim": 0.3
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1455",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Ideas can be copied by machine.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "paper/1105",
+     "at": 0,
+     "over": -4
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "no": 5,
+   "label": "He expected a sphere. He saw",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.09
+       ]
+      ],
+      "tag": "Galileo's drawings, 1609 · BNCF",
+      "flash": 0,
+      "photo": "galileo-moon",
+      "dim": 0.28
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1609",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "He expected a sphere. He saw mountains.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "transition/3220",
+     "at": 0,
+     "over": -2
+    }
+   ]
+  },
+  {
+   "id": "p06",
+   "no": 6,
+   "label": "A drop of water is full of l",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.06
+       ]
+      ],
+      "tag": "Microscope · Edward Jenner, Pexels",
+      "flash": 0,
+      "clip": "microscope"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1674",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "A drop of water is full of life.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "transition/1490",
+     "at": 0,
+     "over": -2
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "no": 7,
+   "label": "The oldest voice we can stil",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Phonautograph, 1859 · First Sounds",
+      "flash": 0,
+      "photo": "phonautograph"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1860",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "The oldest voice we can still hear.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera/1438",
+     "at": 0,
+     "over": -5
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "no": 8,
+   "label": "All four hooves leave the gr",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Muybridge, 1878 · Library of Congress",
+      "flash": 0,
+      "photo": "muybridge-1878"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1878",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "All four hooves leave the ground.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera/1433",
+     "at": 0,
+     "over": -5
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "no": 9,
+   "label": "A cotton thread glows for 13",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Edison's lamp · Terren, Flickr",
+      "flash": 0,
+      "photo": "edison-bulb"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1879",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "A cotton thread glows for 13 hours.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "electric/2592",
+     "at": 0,
+     "over": -3
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "no": 10,
+   "label": "Time itself can now be recor",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Original film, 1895 · Louis Lumière",
+      "flash": 0,
+      "clip": "film-lyon"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1895",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Time itself can now be recorded.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "film/701",
+     "at": 0,
+     "over": -3
+    }
+   ]
+  },
+  {
+   "id": "p11",
+   "no": 11,
+   "label": "Inside a living hand.",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.045
+       ]
+      ],
+      "tag": "Röntgen, 1895",
+      "flash": 0,
+      "photo": "roentgen-hand",
+      "dim": 0.18
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1895",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Inside a living hand.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "transition/3220",
+     "at": 0,
+     "over": -2
+    }
+   ]
+  },
+  {
+   "id": "p12",
+   "no": 12,
+   "label": "Twelve seconds above the san",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Kitty Hawk, 1903 · Library of Congress",
+      "flash": 0,
+      "photo": "wright-1903"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1903",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Twelve seconds above the sand.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera/1438",
+     "at": 0,
+     "over": -5
+    }
+   ]
+  },
+  {
+   "id": "p13",
+   "no": 13,
+   "label": "Mould kills bacteria. Lives ",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.42,
+        1.02
+       ],
+       [
+        0.5,
+        0.42,
+        1.08
+       ]
+      ],
+      "tag": "Fleming, 1943 · Imperial War Museums",
+      "flash": 0,
+      "photo": "fleming",
+      "dim": 0.14
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1928",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Mould kills bacteria. Lives are saved.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "transition/1490",
+     "at": 0,
+     "over": -2
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "no": 14,
+   "label": "A switch smaller than your t",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "tag": "Bell Labs · Windell Oskay",
+      "flash": 0,
+      "photo": "transistor"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1947",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "A switch smaller than your thumb.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "switch/1891",
+     "at": 0,
+     "over": -4
+    }
+   ]
+  },
+  {
+   "id": "p15",
+   "no": 15,
+   "label": "The first signal from orbit.",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.045
+       ]
+      ],
+      "tag": "Earth from the ISS · NASA",
+      "flash": 0,
+      "clip": "city-lights"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1957",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "The first signal from orbit.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "transition/3220",
+     "at": 0,
+     "over": -2
+    }
+   ]
+  },
+  {
+   "id": "p16",
+   "no": 16,
+   "label": "One small step. 650 million ",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.52,
+        1.06
+       ]
+      ],
+      "tag": "Apollo 11 · NASA",
+      "flash": 0.12,
+      "clip": "first-step"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1969",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "One small step. 650 million watching.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "impact/2148",
+     "at": 0,
+     "over": 4
+    }
+   ]
+  },
+  {
+   "id": "p17",
+   "no": 17,
+   "label": "4,528 switches on one chip.",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "tag": "MOS 6502 die · Pauli Rautakorpi",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "photo": "mos6502"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1975",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "4,528 switches on one chip.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "switch/1891",
+     "at": 0,
+     "over": -4
+    }
+   ]
+  },
+  {
+   "id": "p18",
+   "no": 18,
+   "label": "Today it is a light-day away",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "tag": "Jupiter by Voyager 1, 1979 · NASA",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "clip": "jupiter-voyager"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "1977",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Today it is a light-day away.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "transition/1490",
+     "at": 0,
+     "over": -2
+    }
+   ]
+  },
+  {
+   "id": "p19",
+   "no": 19,
+   "label": "First flight on another worl",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "card",
+      "from": 0,
+      "ease": "linear",
+      "tag": "Ingenuity · NASA/JPL",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.03
+       ]
+      ],
+      "clip": "ingenuity"
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "2021",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "First flight on another world.",
+      "at": 0.5,
+      "until": 4
+     },
+     {
+      "kind": "note",
+      "text": "Perseverance recorded the sound",
+      "at": 2.4,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "camera/1438",
+     "at": 0,
+     "over": -4
+    }
+   ]
+  },
+  {
+   "id": "p20",
+   "no": 20,
+   "label": "Every speck is a galaxy.",
+   "beats": 4,
+   "templateData": {
+    "template": "callout",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 4,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "tag": "Webb · NASA/ESA/CSA",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.045
+       ]
+      ],
+      "clip": "webb-cliffs",
+      "flash": 0.14
+     }
+    ],
+    "text": [
+     {
+      "kind": "year",
+      "text": "2022",
+      "at": 0,
+      "until": 4
+     },
+     {
+      "kind": "say",
+      "text": "Every speck is a galaxy.",
+      "at": 0.5,
+      "until": 4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/498",
+     "at": 0,
+     "over": 4
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "beats": 11,
+   "templateData": {
+    "template": "outro",
+    "shots": [
+     {
+      "at": 0,
+      "beats": 11,
+      "frame": "full",
+      "from": 0,
+      "ease": "linear",
+      "clip": "night-stars",
+      "cam": [
+       [
+        0.5,
+        0.5,
+        1.0
+       ],
+       [
+        0.5,
+        0.5,
+        1.06
+       ]
+      ],
+      "fadeIn": 0.5,
+      "tag": "Night sky · Dmitry Varennikov, Pexels"
+     }
+    ],
+    "text": [
+     {
+      "kind": "word",
+      "text": "It all began with a spark.",
+      "at": 0.6,
+      "until": 5.6
+     },
+     {
+      "kind": "word",
+      "text": "What will we find next?",
+      "at": 5.9,
+      "until": 11
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "cinematic/498",
+     "at": 1.0,
+     "over": 5
+    },
+    {
+     "name": "wind/2658",
+     "at": 0,
+     "dur": 7,
+     "fadeIn": 1,
+     "fadeOut": 2.5,
+     "over": -11
+    }
+   ]
+  }
+ ]
+}

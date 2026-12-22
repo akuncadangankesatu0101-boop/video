@@ -34,7 +34,7 @@ export async function joinScenes(scenes: string[], audio: string, out: string, s
 }
 
 /** Periksa panjang, jumlah bingkai, ukuran gambar, dan loudness; lempar error bila meleset. */
-export async function verify(out: string, seconds: number, fps: number) {
+export async function verify(out: string, seconds: number, fps: number, w = 1920, h = 1080) {
   const head = await run(FFMPEG, ["-hide_banner", "-i", out]).catch((e: Error) => e.message);
   const d = head.match(/Duration: (\d+):(\d+):([\d.]+)/), size = head.match(/Video:.*?, (\d{3,5})x(\d{3,5})/);
   const dur = d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0;
@@ -43,7 +43,7 @@ export async function verify(out: string, seconds: number, fps: number) {
   const bad = [
     Math.abs(dur - seconds) > 0.05 && `panjang ${dur}s, seharusnya ${seconds}s`,
     frames !== Math.round(seconds * fps) && `${frames} bingkai, seharusnya ${Math.round(seconds * fps)}`,
-    (size?.[1] !== "1920" || size?.[2] !== "1080") && `ukuran gambar ${size?.[1]}x${size?.[2]}`,
+    (+(size?.[1] ?? 0) !== w || +(size?.[2] ?? 0) !== h) && `ukuran gambar ${size?.[1]}x${size?.[2]}`,
     Math.abs(l.lufs + 14) > 0.5 && `loudness ${l.lufs} LUFS`,
   ].filter(Boolean);
   if (bad.length) throw new Error(`Hasil tidak sesuai: ${bad.join("; ")}`);

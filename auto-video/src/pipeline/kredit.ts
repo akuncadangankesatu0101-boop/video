@@ -13,7 +13,9 @@ const stamp = (sec: number) => `${Math.floor(sec / 60)}:${String(Math.floor(sec 
 export function chapters(script: Script): { at: number; title: string }[] {
   const starts = sceneStarts(script), sec = (b: number) => (b * 60) / script.metadata.bpm;
   const list = script.scenes.flatMap((s, i) => (s.chapter ? [{ at: sec(starts[i]), title: s.chapter }] : []));
-  if (list[0]?.at !== 0) throw new Error("Bab pertama harus mulai di 0:00");
+  // Shorts tidak punya bab; deskripsinya cukup kredit.
+  if (!list.length) return [];
+  if (list[0].at !== 0) throw new Error("Bab pertama harus mulai di 0:00");
   list.push({ at: sec(script.metadata.beats), title: "" });
   for (let i = 1; i < list.length; i++)
     if (Math.floor(list[i].at) - Math.floor(list[i - 1].at) < 10) throw new Error(`Bab "${list[i - 1].title}" kurang dari 10 detik`);
@@ -52,17 +54,21 @@ export function writeCredits(script: Script, clips: Record<string, ClipSpec>, sf
     ...group("Stock", (c) => /^(Coverr|Pixabay)/.test(c.license)),
     ...group("Public domain and CC0", () => true),
   ];
+  const film = [
+    "From the first fire to the oldest light we can see: 20 moments that changed what humans know and can do.",
+    "Made from real footage, archive photographs and documents. The historic sounds are original recordings: a song from Paris in 1860, Sputnik in 1957, Apollo 11 in 1969, two black holes colliding (real data, pitch raised) and a helicopter flying on Mars.",
+  ];
+  const bab = chapters(script);
   const desc = [
     `${script.metadata.title}`, "",
-    "From the first fire to the oldest light we can see: 20 moments that changed what humans know and can do.",
-    "Made from real footage, archive photographs and documents. The historic sounds are original recordings: a song from Paris in 1860, Sputnik in 1957, Apollo 11 in 1969, two black holes colliding (real data, pitch raised) and a helicopter flying on Mars.", "",
-    ...chapters(script).map((c) => `${stamp(c.at)} ${c.title}`), "",
+    ...(script.metadata.desc ?? film), "",
+    ...(bab.length ? [...bab.map((c) => `${stamp(c.at)} ${c.title}`), ""] : []),
     "MUSIC", "'Filaments' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au", "",
     "SOURCES", ...by.map((c) => `${c.title}: ${c.author} (${c.license})`), ...others,
     "Gravitational wave data: Gravitational Wave Open Science Center (gwosc.org).",
     "Sound effects: Mixkit. NASA does not endorse this video.", "",
     "Licenses: creativecommons.org/licenses/by/4.0, /by/3.0, /by/2.0. Clips and pictures were cropped and color-graded.", "",
-    "#history #science #documentary",
+    script.metadata.tag ?? "#history #science #documentary",
   ].join("\n");
   // Batas YouTube: 5.000 karakter, tanpa tanda < dan >.
   if (desc.length > 5000 || /[<>]/.test(desc)) throw new Error(`Deskripsi ${desc.length} karakter, atau berisi < >`);

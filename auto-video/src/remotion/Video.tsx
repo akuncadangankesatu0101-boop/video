@@ -4,6 +4,7 @@ import { beatsToFrame, sceneStarts, type LineT, type RenderData, type SceneT } f
 import { Gambar } from "./Gambar";
 import { Garis, Sumber, Teks, yearValue, type YearInfo } from "./Teks";
 import { C, M, W, loadFonts } from "./tema";
+import { VideoVert } from "./VideoVert";
 
 loadFonts();
 
@@ -18,6 +19,7 @@ const textWidth = (sc: SceneT, at: number) => {
 };
 
 export const Video: React.FC<{ data: RenderData }> = ({ data }) => {
+  if (data.script.metadata.layout !== "film") return <VideoVert data={data} />;
   const { script } = data, { bpm, fps } = script.metadata, starts = sceneStarts(script), beatFrames = (60 * fps) / bpm;
   const F = (b: number) => beatsToFrame(b, bpm, fps);
   // Tahun bergulir dari tahun sebelumnya.
