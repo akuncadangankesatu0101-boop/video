@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>The Greatest Wars in History — 60s Documentary</title>
+<style>
+  @font-face{font-family:'Playfair';src:url('assets/fonts/playfair-display-latin-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;font-display:block}
+  @font-face{font-family:'Playfair';src:url('assets/fonts/playfair-display-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+  @font-face{font-family:'Playfair';src:url('assets/fonts/playfair-display-latin-700-italic.woff2') format('woff2');font-weight:700;font-style:italic;font-display:block}
+  @font-face{font-family:'Jakarta';src:url('assets/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2');font-weight:800;font-style:normal;font-display:block}
+  @font-face{font-family:'Jakarta';src:url('assets/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block}
+  @font-face{font-family:'Jakarta';src:url('assets/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+  body{font-family:'Jakarta',sans-serif;color:#fff}
+  #stage{position:absolute;inset:0;background:#000;overflow:hidden}
+
+  .scene{position:absolute;inset:0;opacity:0;will-change:opacity}
+  .bg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;
+      filter:blur(34px) brightness(.42) saturate(.65);transform:scale(1.08)}
+  .bgw{position:absolute;inset:0;overflow:hidden}
+  .panel{position:absolute;left:48px;top:130px;width:984px;height:1200px;overflow:hidden;background:#0a0a0a}
+  .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity;
+      filter:saturate(.82) contrast(1.06)}
+  .panel .shade{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:5;pointer-events:none;
+      background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.45) 45%,transparent 100%)}
+  .frame{position:absolute;left:48px;top:130px;width:984px;height:1200px;z-index:6;pointer-events:none;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+
+  /* chapter tag */
+  .chapter{position:absolute;top:52px;left:0;right:0;text-align:center;z-index:20;
+      font:600 24px/1 'Jakarta';letter-spacing:.42em;text-transform:uppercase;color:#e8b64c;opacity:0;text-indent:.42em}
+
+  /* lower-third title card */
+  .tcard{position:absolute;left:52px;bottom:64px;z-index:12;opacity:0;will-change:transform,opacity}
+  .tcard .years{display:inline-block;background:#e8b64c;color:#14110a;font:800 26px/1 'Jakarta';
+      letter-spacing:.18em;padding:10px 18px 9px;margin-bottom:18px}
+  .tcard .name{font:900 92px/.98 'Playfair';letter-spacing:.01em;text-transform:uppercase;
+      text-shadow:0 6px 40px rgba(0,0,0,.75)}
+  .tcard .stat{margin-top:16px;font:600 27px/1.2 'Jakarta';letter-spacing:.30em;text-transform:uppercase;color:#f0d9a4;text-indent:.30em}
+
+  /* intro / outro center titles */
+  .center{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;opacity:0;pointer-events:none}
+  .scrim{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.78) 100%);z-index:11}
+  .kicker{font:600 25px/1 'Jakarta';letter-spacing:.5em;text-transform:uppercase;color:#e8b64c;margin-bottom:38px;text-indent:.5em;opacity:0}
+  .bigtitle{font:900 118px/.99 'Playfair';text-transform:uppercase;letter-spacing:.005em}
+  .bigtitle .ln{display:block;overflow:hidden}
+  .bigtitle .ln span{display:block;transform:translateY(110%);will-change:transform}
+  .rule{width:210px;height:3px;background:#e8b64c;margin:44px auto 34px;transform:scaleX(0);transform-origin:center}
+  .subline{font:400 35px/1.45 'Jakarta';color:rgba(255,255,255,.88);max-width:840px;letter-spacing:.04em;opacity:0}
+
+  /* captions */
+  .cap{position:absolute;left:60px;right:60px;top:1414px;z-index:20;text-align:center;opacity:0;
+      font:600 47px/1.34 'Jakarta';letter-spacing:.01em;color:#fff;
+      text-shadow:0 3px 26px rgba(0,0,0,.95),0 1px 6px rgba(0,0,0,.9);will-change:opacity}
+
+  /* footer + progress */
+  .footer{position:absolute;left:0;right:0;bottom:44px;text-align:center;z-index:20;
+      font:400 21px/1 'Jakarta';letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.42);text-indent:.34em}
+  #bar{position:absolute;top:0;left:0;height:7px;width:0;background:linear-gradient(90deg,#e8b64c,#f5d98a);z-index:40;box-shadow:0 0 14px rgba(232,182,76,.7)}
+
+  /* film grain + vignette + flash (global) */
+  #grain{position:absolute;inset:-100px;z-index:30;pointer-events:none;opacity:.085;mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='1'/></svg>");
+      background-repeat:repeat}
+  #vig{position:absolute;inset:0;z-index:31;pointer-events:none;
+      background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.52) 100%)}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:35;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scenes"></div>
+  <div id="grain"></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+  <div id="bar"></div>
+</div>
+<script>
+'use strict';
+const FPS = 30, TOTAL = 60.0, XF = 0.5;
+const AMBER = '#e8b64c';
+
+const SCENES = [
+{ id:'intro', s:0.0, e:8.1, chapter:'Prologue',
+  photos:[ {src:'assets/intro-bombers.jpg', z:[1.06,1.18], tx:[1.5,-1.5], ty:[0,1.2]} ],
+  center:{ kicker:'A sixty-second documentary',
+           lines:['The Greatest','Wars in','History'],
+           sub:'Four conflicts that shaped the modern world' },
+  cues:[[0.15,4.15,'Throughout history, a few wars have reshaped the entire world.'],
+        [4.15,7.52,'These are the greatest conflicts ever fought.']] },
+
+{ id:'ww2', s:7.6, e:17.9, chapter:'Chapter I',
+  photos:[ {src:'assets/ww2-road.jpg',  z:[1.14,1.03], tx:[-2,2], ty:[0,-1]},
+           {src:'assets/ww2-air.jpg',   z:[1.03,1.14], tx:[2,-2], ty:[0,1]} ],
+  card:{ years:'1939 — 1945', name:'World War II', stat:'≈ 70 million lives lost' },
+  cues:[[7.75,9.72,'World War Two — 1939 to 1945.'],
+        [9.72,12.52,'The deadliest conflict in human history…'],
+        [12.52,16.96,'…around seventy million lives lost.']] },
+
+{ id:'ww1', s:17.4, e:26.5, chapter:'Chapter II',
+  photos:[ {src:'assets/ww1-trench.jpg',  z:[1.04,1.15], tx:[0,0], ty:[2,-2]},
+           {src:'assets/ww1-trench2.jpg', z:[1.15,1.04], tx:[2,-2], ty:[0,0]} ],
+  card:{ years:'1914 — 1918', name:'World War I', stat:'≈ 20 million dead' },
+  cues:[[17.55,19.89,'The First World War — 1914 to 1918.'],
+        [19.89,22.87,'Four years of trenches and poison gas…'],
+        [22.87,25.61,'…twenty million dead.']] },
+
+{ id:'korea', s:26.0, e:37.0, chapter:'Chapter III',
+  photos:[ {src:'assets/korea-jeep.jpg',   z:[1.08,1.19], tx:[1,-1], ty:[1,-1]},
+           {src:'assets/korea-soldier.jpg',z:[1.05,1.16], tx:[-1,1], ty:[0,1]} ],
+  card:{ years:'1950 — 1953', name:'The Korean War', stat:'Millions of casualties' },
+  cues:[[26.15,28.24,'The Korean War — 1950 to 1953.'],
+        [28.24,31.35,'A nation torn in two, millions of casualties…'],
+        [31.35,36.09,'…and a peace treaty that was never signed.']] },
+
+{ id:'vietnam', s:36.5, e:49.1, chapter:'Chapter IV',
+  photos:[ {src:'assets/vietnam-huey.jpg',  z:[1.04,1.16], tx:[0,-2], ty:[1,-1]},
+           {src:'assets/vietnam-smoke.jpg', z:[1.16,1.05], tx:[2,-2], ty:[0,1]} ],
+  card:{ years:'1955 — 1975', name:'The Vietnam War', stat:'A superpower forced to retreat' },
+  cues:[[36.65,38.61,'Vietnam — 1955 to 1975.'],
+        [38.61,41.65,'A jungle war beamed into living rooms…'],
+        [41.65,48.17,'…until even a superpower could no longer bear it.']] },
+
+{ id:'outro', s:48.6, e:60.0, chapter:'Epilogue', noExit:true,
+  photos:[ {src:'assets/outro-arlington.jpg', z:[1.05,1.15], tx:[-1,1], ty:[0,-1]},
+           {src:'assets/outro-wreath.jpg',    z:[1.13,1.03], tx:[1,-1], ty:[0,1]} ],
+  center:{ kicker:'The lesson endures',
+           lines:['Peace is','Never Free'],
+           sub:'…and never accidental.', italic:true },
+  credit:'Archival photographs · public-domain collections',
+  cues:[[48.75,52.18,'From their ruins, a new world order rose.'],
+        [52.18,55.70,'The lesson of every war remains the same:'],
+        [55.70,59.37,'peace is never free, and never accidental.']] }
+];
+
+/* ---------- build DOM ---------- */
+const host = document.getElementById('scenes');
+const els = [];
+for (const sc of SCENES){
+  const root = document.createElement('div');
+  root.className = 'scene'; root.id = 'sc-'+sc.id;
+
+  const bgw = document.createElement('div'); bgw.className='bgw';
+  const panel = document.createElement('div'); panel.className='panel';
+  const frame = document.createElement('div'); frame.className='frame';
+  const shade = document.createElement('div'); shade.className='shade'; panel.appendChild(shade);
+
+  const bgs = [], phs = [];
+  for (const p of sc.photos){
+    const bg = document.createElement('img'); bg.className='bg'; bg.src=p.src; bgw.appendChild(bg); bgs.push(bg);
+    const ph = document.createElement('img'); ph.className='ph'; ph.src=p.src; panel.appendChild(ph); phs.push(ph);
+  }
+  root.appendChild(bgw); root.appendChild(panel); root.appendChild(frame);
+
+  const chapter = document.createElement('div'); chapter.className='chapter';
+  chapter.textContent = '— ' + sc.chapter + ' —'; root.appendChild(chapter);
+
+  let tcard = null;
+  if (sc.card){
+    tcard = document.createElement('div'); tcard.className='tcard';
+    tcard.innerHTML = `<div class="years">${sc.card.years}</div>
+      <div class="name">${sc.card.name}</div>
+      <div class="stat">${sc.card.stat}</div>`;
+    panel.appendChild(tcard);
+  }
+
+  let center = null;
+  if (sc.center){
+    center = document.createElement('div'); center.className='center';
+    const scrim = document.createElement('div'); scrim.className='scrim'; root.appendChild(scrim);
+    const kick = document.createElement('div'); kick.className='kicker'; kick.textContent = sc.center.kicker;
+    const h = document.createElement('div'); h.className='bigtitle';
+    if (sc.center.italic) h.style.fontStyle='italic';
+    for (const ln of sc.center.lines){
+      const d = document.createElement('div'); d.className='ln';
+      const sp = document.createElement('span'); sp.textContent = ln; d.appendChild(sp); h.appendChild(d);
+    }
+    const rule = document.createElement('div'); rule.className='rule';
+    const sub = document.createElement('div'); sub.className='subline'; sub.textContent = sc.center.sub;
+    center.appendChild(kick); center.appendChild(h); center.appendChild(rule); center.appendChild(sub);
+    root.appendChild(center);
+    center._kick=kick; center._lines=[...h.querySelectorAll('span')]; center._rule=rule; center._sub=sub;
+    center._scrim=scrim;
+  }
+
+  const caps = sc.cues.map(()=>{ const c=document.createElement('div'); c.className='cap'; root.appendChild(c); return c; });
+  sc.cues.forEach((q,i)=>caps[i].textContent = q[2]);
+
+  host.appendChild(root);
+  els.push({sc, root, bgs, phs, tcard, center, caps, chapter});
+}
+
+const footer = document.createElement('div'); footer.className='footer';
+footer.textContent = SCENES[6-1].credit; // outro credit
+host.appendChild(footer);
+
+/* ---------- timing helpers ---------- */
+const cl = (x)=> x<0?0 : x>1?1 : x;
+const E = { outCubic:x=>1-Math.pow(1-x,3), inCubic:x=>x*x*x,
+            outExpo:x=>x===1?1:1-Math.pow(2,-10*x) };
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const bar = document.getElementById('bar');
+const grain = document.getElementById('grain');
+const flash = document.getElementById('flash');
+
+function seek(t){
+  t = Math.max(0, Math.min(TOTAL, t));
+  const frame = Math.round(t*FPS);
+  const rnd = mulberry32(frame*2654435761 >>> 0);
+
+  for (const E0 of els){
+    const sc = E0.sc, s = sc.s, e = sc.e, dur = e - s, lt = t - s;
+    if (t < s - 0.01 || t > e + 0.01){ E0.root.style.opacity = 0; E0.root.style.visibility='hidden'; continue; }
+    E0.root.style.visibility='visible';
+
+    /* scene opacity: fade in XF, fade out XF (last scene fades in final 0.9s) */
+    let op = cl(lt / XF);
+    if (sc.noExit) op *= 1 - cl((t - (TOTAL - 0.9)) / 0.9);
+    else op *= 1 - cl((t - (e - XF)) / XF);
+    E0.root.style.opacity = op.toFixed(4);
+
+    /* chapter tag */
+    const chIn = cl((lt - 0.35)/0.5), chOut = 1 - cl((lt - (dur - 0.75))/0.5);
+    E0.chapter.style.opacity = (chIn * chOut * 0.95).toFixed(3);
+
+    /* photos: crossfade at mid, ken burns */
+    const mid = dur * 0.55, cf = 0.25;
+    const np = sc.photos.length;
+    for (let i=0;i<np;i++){
+      const a = i===0 ? 0 : mid - cf, b = i===np-1 ? dur : mid + cf;
+      let pop;
+      if (np===1 || i===0) pop = 1;
+      else pop = cl((lt - (mid - cf)) / (2*cf));
+      const pl = cl((lt - a) / Math.max(0.001, b - a));
+      const P = sc.photos[i];
+      const z  = P.z[0]  + (P.z[1]  - P.z[0])  * E.outCubic(pl);
+      const tx = P.tx[0] + (P.tx[1] - P.tx[0]) * pl;
+      const ty = P.ty[0] + (P.ty[1] - P.ty[0]) * pl;
+      const tr = `scale(${z.toFixed(4)}) translate(${tx.toFixed(2)}%, ${ty.toFixed(2)}%)`;
+      E0.phs[i].style.transform = tr; E0.phs[i].style.opacity = pop.toFixed(4);
+      E0.bgs[i].style.opacity   = pop.toFixed(4);
+      E0.bgs[i].style.transform = `scale(${(1.08 + (z-1)*0.5).toFixed(4)}) translate(${(tx*0.5).toFixed(2)}%, ${(ty*0.5).toFixed(2)}%)`;
+    }
+
+    /* lower-third card */
+    if (E0.tcard){
+      const tin  = cl((lt - 0.75)/0.55);
+      const ty0  = (1 - E.outCubic(tin)) * 46;
+      E0.tcard.style.opacity = tin.toFixed(3);
+      E0.tcard.style.transform = `translateY(${ty0.toFixed(1)}px)`;
+    }
+
+    /* center titles (intro / outro) */
+    if (E0.center){
+      const C = E0.center;
+      const kIn = cl((lt - 0.45)/0.6);
+      C._kick.style.opacity = (kIn * (1 - cl((lt-(dur-1.2))/0.6))).toFixed(3);
+      C._kick.style.transform = `translateY(${((1-E.outCubic(kIn))*24).toFixed(1)}px)`;
+      C._lines.forEach((sp,i)=>{
+        const li = cl((lt - (0.75 + i*0.16))/0.7);
+        sp.style.transform = `translateY(${((1-E.outExpo(li))*112).toFixed(2)}%)`;
+      });
+      const rIn = cl((lt - 1.55)/0.5);
+      C._rule.style.transform = `scaleX(${E.outCubic(rIn).toFixed(4)})`;
+      const sIn = cl((lt - 1.75)/0.7);
+      C._sub.style.opacity = sIn.toFixed(3);
+      C._sub.style.transform = `translateY(${((1-E.outCubic(sIn))*20).toFixed(1)}px)`;
+      C._scrim.style.opacity = cl((lt-0.2)/0.8).toFixed(3);
+      C.style.opacity = 1;
+    }
+
+    /* captions */
+    E0.caps.forEach((c,i)=>{
+      const [a,b] = E0.sc.cues[i];
+      const cin  = cl((t - a)/0.14);
+      const cout = 1 - cl((t - (b - 0.14))/0.14);
+      c.style.opacity = (cin*cout).toFixed(3);
+    });
+  }
+
+  /* flash at scene cuts */
+  let f = 0;
+  for (const sc of SCENES){
+    if (sc.s > 0 && t >= sc.s && t < sc.s + 0.22) f = Math.max(f, 0.30 * (1 - (t - sc.s)/0.22));
+  }
+  flash.style.opacity = f.toFixed(3);
+
+  /* progress + grain */
+  bar.style.width = ((t/TOTAL)*1080).toFixed(1) + 'px';
+  const gx = Math.floor(rnd()*240), gy = Math.floor(rnd()*240);
+  grain.style.backgroundPosition = `${gx}px ${gy}px`;
+}
+
+/* ---------- boot ---------- */
+let playing = false, t0 = 0, raf = 0;
+function loop(now){
+  if (!playing) return;
+  seek((now - t0)/1000);
+  raf = requestAnimationFrame(loop);
+}
+window.__mg = {
+  seek, duration: TOTAL, fps: FPS,
+  play(){ if (playing) return; playing = true; t0 = performance.now() - cur*1000; raf = requestAnimationFrame(loop); },
+  pause(){ playing = false; cancelAnimationFrame(raf); },
+  get time(){ return cur; }, set time(v){ cur = v; seek(v); },
+  get playing(){ return playing; },
+  ready: false, scenes: SCENES
+};
+let cur = 0;
+const _seek = seek;
+seek = function(t){ cur = t; _seek(t); };
+window.__mg.seek = seek;
+
+(async ()=>{
+  try { await document.fonts.ready; } catch(e){}
+  const imgs = [...document.images];
+  await Promise.all(imgs.map(im => im.complete && im.naturalWidth ? null :
+    new Promise(res => { im.onload = im.onerror = res; })));
+  seek(0);
+  window.__mg.ready = true;
+  document.title = 'READY';
+})();
+</script>
+</body>
+</html>
