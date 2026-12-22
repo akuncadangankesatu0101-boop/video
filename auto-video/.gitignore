@@ -1,0 +1,6 @@
+# Bahan unduhan dan hasil sementara; dibuat ulang oleh `npm run video`.
+.cache/
+node_modules/
+hasil/gambar/
+# Terlalu besar untuk Git; dibuat ulang oleh `npm run video`.
+hasil/*.mp4

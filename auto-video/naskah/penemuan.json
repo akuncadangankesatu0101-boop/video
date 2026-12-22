@@ -1,0 +1,802 @@
+{
+  "version": "2.0",
+  "metadata": {"title": "400,000 Years of Discovery in 5 Minutes", "fps": 24, "bpm": 95, "beats": 475},
+  "music": {"start": 34.452, "db": -1.5, "fadeIn": 0.05, "fadeOut": 4},
+  "scenes": [
+    {
+      "id": "open",
+      "chapter": "Real footage, real photographs, real voices",
+      "beats": 12,
+      "progress": false,
+      "templateData": {
+        "template": "hook",
+        "shots": [
+          {"clip": "liftoff-tease", "at": 0, "beats": 4, "cam": [[0.5, 0.66, 1.0], [0.5, 0.62, 1.09]], "scrim": "corner"},
+          {"photo": "roentgen-hand", "at": 4, "beats": 4, "frame": "right", "w": 1000, "cam": [[0.48, 0.47, 1.0], [0.48, 0.46, 1.1]], "flash": 0.9, "scrim": "bottom"},
+          {"wave": "1860", "at": 8, "beats": 4, "scrim": "none"}
+        ],
+        "text": [
+          {"kind": "word", "text": "Real footage.", "by": "Apollo 11, 1969", "at": 0.35, "until": 4},
+          {"kind": "word", "text": "Real photographs.", "by": "One of the first X-rays, 1895", "at": 4.25, "until": 8},
+          {"kind": "word", "text": "Real voices.", "by": "Paris, 1860", "at": 8.25, "until": 12}
+        ]
+      },
+      "recordings": [
+        {"file": "1860-au-clair-de-la-lune.mp3", "at": 8, "from": 1.1, "dur": 2.5, "db": -15.5, "fadeOut": 0.25}
+      ],
+      "sfx": [
+        {"name": "cinematic/498", "at": 0.12, "over": 4},
+        {"name": "engine/1720", "at": 0, "from": 2, "dur": 2.7, "fadeIn": 0.1, "fadeOut": 0.6, "over": -3},
+        {"name": "camera/1430", "at": 4, "over": -6},
+        {"name": "electric/2592", "at": 4, "from": 0.15, "dur": 2.3, "fadeOut": 0.8, "over": -9},
+        {"name": "film/701", "at": 8, "over": 1}
+      ],
+      "duck": [
+        {"at": 7.8, "until": 11.4, "db": -9, "muffle": 0.6}
+      ]
+    },
+    {
+      "id": "title",
+      "beats": 8,
+      "progress": false,
+      "templateData": {
+        "template": "hook",
+        "shots": [
+          {"clip": "night-stars", "at": 0, "beats": 8, "cam": [[0.5, 0.52, 1.0], [0.5, 0.46, 1.09]], "scrim": "none", "dim": 0.22, "fadeOut": 1.2}
+        ],
+        "text": [
+          {"kind": "title", "text": "400,000 years|of discovery", "at": 0.05, "until": 7.3},
+          {"kind": "kicker", "text": "20 moments. 5 minutes.", "at": 1.6, "until": 7.3}
+        ]
+      },
+      "sfx": [
+        {"name": "cinematic/2901", "at": 0, "over": 9}
+      ]
+    },
+    {
+      "id": "fire",
+      "no": 1,
+      "label": "Fire",
+      "chapter": "Fire",
+      "beats": 16,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"black": true, "at": 0, "beats": 4},
+          {"clip": "fire-sparks", "at": 1.5, "beats": 0.22, "from": 1.0, "cam": [[0.5, 0.5, 1.5], [0.5, 0.5, 1.5]], "dim": 0.35},
+          {"clip": "fire-sparks", "at": 3, "beats": 0.3, "from": 2.0, "cam": [[0.5, 0.5, 1.25], [0.5, 0.5, 1.25]], "dim": 0.15},
+          {"clip": "fire-sparks", "at": 4, "beats": 6, "cam": [[0.39, 0.52, 1.3], [0.36, 0.5, 1.42]], "flash": 0.45, "tag": "Modern footage"},
+          {"clip": "fire-camp", "at": 10, "beats": 6, "flip": true, "cam": [[0.52, 0.5, 1.04], [0.54, 0.48, 1.12]], "tag": "Modern footage"}
+        ],
+        "text": [
+          {"kind": "year", "text": "400,000 years ago", "at": 0.4, "until": 15.7},
+          {"kind": "say", "text": "Someone learns to make fire.", "at": 4.5, "until": 9.8},
+          {"kind": "note", "text": "Oldest proof: Barnham, England", "at": 5.6, "until": 9.8},
+          {"kind": "say", "text": "Everything after this starts here.", "at": 10.3, "until": 15.7}
+        ]
+      },
+      "recordings": [
+        {"file": "batu-api.mp3", "at": 1.18, "from": 1.3, "dur": 1.75, "db": -20, "fadeIn": 0.02, "af": "alimiter=limit=0.3:attack=0.3:release=30:level=false,lowpass=f=8000"},
+        {"file": "klip:fire-camp", "at": 4, "from": 1, "dur": 7.9, "db": -28.5, "fadeIn": 0.4, "fadeOut": 1.0, "af": "acompressor=threshold=-38dB:ratio=5:attack=0.1:release=60:makeup=12dB,volume=8dB,alimiter=limit=0.1:attack=0.5:release=25:level=false,lowpass=f=9000"}
+      ],
+      "sfx": [
+        {"name": "fire/1345", "at": 4, "over": 4}
+      ],
+      "duck": [
+        {"at": 0.6, "until": 3.8, "db": -6, "muffle": 0.4}
+      ]
+    },
+    {
+      "id": "story",
+      "no": 2,
+      "label": "Pictures",
+      "chapter": "The first picture story",
+      "beats": 20,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "karampuang", "at": 0, "beats": 9.5, "cam": [[0.47, 0.66, 2.2], [0.41, 0.63, 1.95]], "look": "torch", "fadeIn": 1, "tag": "Digital tracing of the painting: Oktaviana et al., Nature 2024 (CC BY 4.0)"},
+          {"photo": "karampuang", "at": 9.5, "beats": 10.5, "cam": [[0.56, 0.6, 1.5], [0.5, 0.52, 1.06]], "ease": "out", "look": "torch", "tag": "Digital tracing of the painting: Oktaviana et al., Nature 2024 (CC BY 4.0)"}
+        ],
+        "text": [
+          {"kind": "year", "text": "51,200 years ago", "at": 0.6, "until": 19.7},
+          {"kind": "say", "text": "Someone paints a story on a cave wall.", "at": 1.6, "until": 9.2},
+          {"kind": "note", "text": "Leang Karampuang, Sulawesi, Indonesia", "at": 2.8, "until": 9.2},
+          {"kind": "say", "text": "Three figures and a wild pig: the oldest picture story we know.", "at": 10, "until": 19.7}
+        ]
+      },
+      "recordings": [
+        {"file": "klip:fire-camp", "at": 0, "from": 6, "dur": 11.4, "db": -34, "fadeIn": 0.8, "fadeOut": 1.2, "af": "acompressor=threshold=-38dB:ratio=5:attack=0.1:release=60:makeup=12dB,volume=8dB,alimiter=limit=0.1:attack=0.5:release=25:level=false,lowpass=f=9000"}
+      ],
+      "sfx": [
+        {"name": "auto", "at": 0, "over": 1},
+        {"name": "wind/1267", "at": 0, "dur": 12.6, "fadeIn": 1, "fadeOut": 1.5, "over": -9},
+        {"name": "water/3179", "at": 3.5, "pan": 0.35, "over": -1},
+        {"name": "water/3179", "at": 13, "rate": 0.9, "pan": -0.2, "over": -2}
+      ]
+    },
+    {
+      "id": "writing",
+      "no": 3,
+      "label": "Writing",
+      "chapter": "Writing",
+      "beats": 16,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "cuneiform", "at": 0, "beats": 7.5, "frame": "right", "w": 1420, "cam": [[0.5, 0.49, 1.02], [0.5, 0.49, 1.12]], "tag": "Clay tablet, Mesopotamia · The Met (CC0)"},
+          {"photo": "cuneiform", "at": 7.5, "beats": 8.5, "cam": [[0.36, 0.36, 2.3], [0.63, 0.38, 2.3]], "tag": "Clay tablet, Mesopotamia · The Met (CC0)"}
+        ],
+        "text": [
+          {"kind": "year", "text": "3100 BCE", "at": 0.4, "until": 15.7},
+          {"kind": "say", "text": "One of the first written texts.", "at": 1.3, "until": 7.2},
+          {"kind": "say", "text": "It is not a poem. It is an account of barley.", "at": 8.2, "until": 15.7}
+        ]
+      },
+      "sfx": [
+        {"name": "sand/1494", "at": 0, "over": -2},
+        {"name": "impact/2182", "at": 0, "rate": 0.9, "over": -3},
+        {"name": "impact/2182", "at": 7.5, "rate": 0.8, "over": -2},
+        {"name": "wind/2658", "at": 0, "dur": 10, "fadeIn": 1, "fadeOut": 1.5, "over": -9}
+      ]
+    },
+    {
+      "id": "printing",
+      "no": 4,
+      "label": "Printing",
+      "chapter": "Printing",
+      "beats": 16,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "gutenberg", "at": 0, "beats": 8, "frame": "right", "w": 1300, "cam": [[0.5, 0.2, 1.0], [0.5, 0.42, 1.04]], "tag": "Gutenberg Bible, Genesis · facsimile of the Berlin copy"},
+          {"clip": "book-pages", "at": 8, "beats": 8, "cam": [[0.5, 0.5, 1.0], [0.52, 0.5, 1.08]], "dim": 0.12, "tag": "Modern footage"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1455", "at": 0.3, "until": 15.7},
+          {"kind": "say", "text": "Gutenberg prints a book.", "at": 1, "until": 7.7},
+          {"kind": "note", "text": "About 180 copies. 49 survive.", "at": 2.4, "until": 7.7},
+          {"kind": "say", "text": "Now ideas can be copied by machine.", "at": 8.4, "until": 15.7}
+        ]
+      },
+      "sfx": [
+        {"name": "paper/1105", "at": 0, "over": 1},
+        {"name": "cinematic/498", "at": 0, "over": 3},
+        {"name": "paper/1103", "at": 7.9, "dur": 5.2, "fadeOut": 0.8, "over": -5}
+      ]
+    },
+    {
+      "id": "telescope",
+      "no": 5,
+      "label": "Telescope",
+      "chapter": "The Moon through a telescope",
+      "beats": 24,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "galileo-moon", "at": 0, "beats": 7.5, "frame": "right", "w": 1180, "cam": [[0.48, 0.3, 1.0], [0.48, 0.42, 1.08]], "tag": "Galileo's own drawings, 1609 · Biblioteca Nazionale Centrale, Florence"},
+          {"photo": "galileo-moon", "at": 7.5, "beats": 6, "frame": "circle", "w": 1040, "cam": [[0.6, 0.3522, 2.55], [0.6, 0.3522, 3.1017]], "ease": "out", "tag": "Galileo's own drawings, 1609 · Biblioteca Nazionale Centrale, Florence"},
+          {"clip": "moon-telescope", "at": 11, "beats": 13, "frame": "circle", "w": 1040, "cam": [[0.5, 0.5, 1.0], [0.6, 0.66, 1.5]], "ease": "inout", "fadeIn": 2, "tag": "The same Moon through a modern telescope · video: Earth Photart"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1609", "at": 0.3, "until": 23.7},
+          {"kind": "say", "text": "Galileo points a telescope at the Moon.", "at": 1, "until": 8.6},
+          {"kind": "say", "text": "People expected a perfect sphere.", "at": 9.2, "until": 15.4},
+          {"kind": "say", "text": "He saw mountains.", "at": 16, "until": 23.7}
+        ]
+      },
+      "sfx": [
+        {"name": "auto", "at": 0, "over": 1},
+        {"name": "paper/2367", "at": 1.6, "dur": 0.8, "pan": 0.3, "over": -5},
+        {"name": "paper/2367", "at": 3.1, "dur": 0.8, "rate": 1.08, "pan": 0.35, "over": -5},
+        {"name": "paper/2367", "at": 5, "dur": 0.8, "rate": 0.94, "pan": 0.3, "over": -5},
+        {"name": "alert/2604", "at": 7.5, "over": 0},
+        {"name": "cinematic/677", "at": 12, "over": 2}
+      ]
+    },
+    {
+      "id": "microbes",
+      "no": 6,
+      "label": "Microbes",
+      "chapter": "A hidden world in a drop of water",
+      "beats": 20,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "amoeba", "at": 0, "beats": 9.5, "frame": "circle", "w": 1040, "cam": [[0.5, 0.5, 1.0], [0.5, 0.48, 1.08]], "tag": "Modern microscope footage: Amoeba proteus (CC BY 4.0)"},
+          {"clip": "worm", "at": 9.5, "beats": 10.5, "from": 1.4, "frame": "circle", "w": 1040, "cam": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.06]], "flash": 0.15, "tag": "Modern microscope footage: C. elegans (CC BY 4.0)"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1674", "at": 0.3, "until": 19.7},
+          {"kind": "say", "text": "A cloth merchant looks into a drop of lake water.", "at": 0.9, "until": 9.2},
+          {"kind": "note", "text": "Antonie van Leeuwenhoek, Delft", "at": 2.6, "until": 9.2},
+          {"kind": "say", "text": "It is alive.", "at": 10.1, "until": 19.7},
+          {"kind": "note", "text": "He called them “little animals”", "at": 12.6, "until": 19.7}
+        ]
+      },
+      "sfx": [
+        {"name": "water/3179", "at": 0, "over": 1},
+        {"name": "water/1317", "at": 3.4, "pan": 0.3, "over": -4},
+        {"name": "water/3000", "at": 6.2, "rate": 0.9, "pan": 0.5, "over": -3},
+        {"name": "water/1317", "at": 7.4, "rate": 1.15, "pan": 0.4, "over": -4},
+        {"name": "cinematic/498", "at": 9.5, "over": 4},
+        {"name": "impact/2148", "at": 9.5, "over": 0},
+        {"name": "water/3000", "at": 9.5, "pan": 0.3, "over": -2}
+      ]
+    },
+    {
+      "id": "voice",
+      "no": 7,
+      "label": "Recorded sound",
+      "chapter": "The oldest voice we can hear (1860)",
+      "beats": 20,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "phonautograph", "at": 0, "beats": 4.4, "frame": "right", "w": 1340, "cam": [[0.52, 0.42, 1.0], [0.52, 0.45, 1.09]], "tag": "The inventor's own drawing, 1859 · É.-L. Scott de Martinville"},
+          {"wave": "1860", "at": 4.4, "beats": 15.6, "tag": "Original recording, 9 April 1860 · recovered by First Sounds"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1860", "at": 0.3, "until": 19.7},
+          {"kind": "say", "text": "A machine writes down sound.", "at": 0.8, "until": 4.2},
+          {"kind": "say", "text": "This is the oldest voice we can still hear.", "at": 5, "until": 12.2},
+          {"kind": "note", "text": "“Au clair de la lune”, sung in Paris", "at": 6.4, "until": 12.2},
+          {"kind": "say", "text": "Nobody heard it until 2008.", "at": 12.8, "until": 19.7}
+        ]
+      },
+      "recordings": [
+        {"file": "1860-au-clair-de-la-lune.mp3", "at": 4.4, "from": 0.35, "dur": 9.85, "db": -14.5, "fadeIn": 0.3, "fadeOut": 0.5}
+      ],
+      "sfx": [
+        {"name": "paper/1530", "at": 0, "over": 1},
+        {"name": "film/701", "at": 4.4, "over": 2}
+      ],
+      "duck": [
+        {"at": 3.8, "until": 19.2, "db": -19, "muffle": 0.9, "attack": 0.5, "release": 0.7}
+      ]
+    },
+    {
+      "id": "motion",
+      "no": 8,
+      "label": "Motion",
+      "chapter": "Motion, taken apart",
+      "beats": 24,
+      "templateData": {
+        "template": "feature-list",
+        "shots": [
+          {"horse": "grid", "at": 0, "beats": 12, "scrim": "none", "tag": "Original photographs, June 1878 · Eadweard Muybridge"},
+          {"horse": "gallop", "at": 12, "beats": 12, "cam": [[0.5, 0.47, 1.0], [0.5, 0.5, 1.1]], "flash": 0.5, "tag": "The same photographs, in motion · Eadweard Muybridge"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1878", "at": 0.3, "until": 23.7},
+          {"kind": "say", "text": "Does a running horse ever leave the ground?", "at": 0.8, "until": 7.7},
+          {"kind": "say", "text": "Yes. All four hooves at once.", "at": 8.1, "until": 11.8},
+          {"kind": "say", "text": "Twelve cameras catch what no eye could see.", "at": 12.7, "until": 23.7}
+        ]
+      },
+      "sfx": [
+        {"name": "auto", "at": 0, "over": 1},
+        {"name": "camera/1433", "at": 1.7, "every": 0.5, "times": 11, "vary": true, "pan": 0.2, "over": -6},
+        {"name": "cinematic/498", "at": 8, "over": 5},
+        {"name": "impact/2148", "at": 8, "over": 1},
+        {"name": "transition/3220", "at": 12, "over": 2},
+        {"name": "impact/756", "at": 12, "every": 1, "times": 12, "vary": true, "rate": 0.9, "pan": -0.1, "af": "lowpass=f=3200", "over": -5.5},
+        {"name": "impact/756", "at": 12.136, "every": 1, "times": 12, "vary": true, "rate": 1.02, "pan": 0.05, "af": "lowpass=f=3200", "over": -6.5},
+        {"name": "impact/756", "at": 12.245, "every": 1, "times": 12, "vary": true, "rate": 0.95, "pan": 0.15, "af": "lowpass=f=3200", "over": -4.5},
+        {"name": "impact/756", "at": 12.436, "every": 1, "times": 12, "vary": true, "rate": 0.82, "pan": 0.2, "af": "lowpass=f=3200", "over": -2.5},
+        {"name": "impact/2148", "at": 12.436, "every": 1, "times": 12, "vary": true, "rate": 0.85, "over": -4.5}
+      ]
+    },
+    {
+      "id": "light",
+      "no": 9,
+      "label": "Light",
+      "chapter": "Light",
+      "beats": 28,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "fire-camp", "at": 0, "beats": 7.9, "from": 1.0, "flip": true, "cam": [[0.52, 0.5, 1.25], [0.52, 0.5, 1.12]], "dim": 0.2, "tag": "Modern footage"},
+          {"black": true, "at": 7.9, "beats": 0.4},
+          {"photo": "edison-bulb", "at": 8.3, "beats": 11.7, "frame": "right", "w": 1120, "cam": [[0.49, 0.42, 1.0], [0.49, 0.38, 1.16]], "look": "bulb", "tag": "Original Edison lamp, 1879 · photo: Terren (CC BY 2.0)"},
+          {"clip": "city-lights", "at": 20, "beats": 8, "cam": [[0.5, 0.42, 1.0], [0.5, 0.4, 1.1]], "flash": 0.3, "tag": "Filmed from the International Space Station · NASA"}
+        ],
+        "text": [
+          {"kind": "say", "text": "For 400,000 years, light meant fire.", "at": 0.6, "until": 7.7},
+          {"kind": "year", "text": "1879", "at": 9, "until": 27.7},
+          {"kind": "say", "text": "Then a cotton thread glows for 13½ hours.", "at": 10, "until": 19.7},
+          {"kind": "note", "text": "Edison's lamp, Menlo Park", "at": 11.4, "until": 19.7},
+          {"kind": "say", "text": "Now the night side of Earth looks like this.", "at": 20.6, "until": 27.7}
+        ]
+      },
+      "recordings": [
+        {"file": "klip:fire-camp", "at": 0, "from": 2, "dur": 4.98, "db": -28, "fadeIn": 0.4, "fadeOut": 0.05, "af": "acompressor=threshold=-38dB:ratio=5:attack=0.1:release=60:makeup=12dB,volume=8dB,alimiter=limit=0.1:attack=0.5:release=25:level=false,lowpass=f=9000"}
+      ],
+      "sfx": [
+        {"name": "switch/1891", "at": 8, "over": 3},
+        {"name": "cinematic/498", "at": 20, "over": 5},
+        {"name": "cinematic/677", "at": 20, "over": 2},
+        {"name": "transition/1490", "at": 20, "over": -3}
+      ],
+      "duck": [
+        {"at": 7.6, "until": 8.6, "db": -10, "muffle": 0.6, "attack": 0.1, "release": 0.5}
+      ]
+    },
+    {
+      "id": "cinema",
+      "no": 10,
+      "label": "Cinema",
+      "chapter": "Cinema",
+      "beats": 16,
+      "templateData": {
+        "template": "feature-list",
+        "shots": [
+          {"clip": "film-greeting", "at": 0, "beats": 2, "frame": "right", "w": 1440, "cam": [[0.5, 0.45, 1.0], [0.5, 0.45, 1.05]], "tag": "Original film, 1891 · W. K. L. Dickson"},
+          {"clip": "film-blacksmith", "at": 2, "beats": 2, "frame": "right", "w": 1440, "cam": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.05]], "tag": "Original film, 1893 · W. K. L. Dickson"},
+          {"clip": "film-sneeze", "at": 4, "beats": 2, "frame": "right", "w": 1440, "cam": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.05]], "tag": "Original film, 1894 · W. K. L. Dickson"},
+          {"clip": "film-sound", "at": 6, "beats": 2, "frame": "right", "w": 1440, "cam": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.05]], "tag": "Original film, 1894 · W. K. L. Dickson"},
+          {"clip": "film-lyon", "at": 8, "beats": 8, "frame": "right", "w": 1440, "cam": [[0.5, 0.5, 1.0], [0.52, 0.52, 1.1]], "tag": "Original film, 1895 · Louis Lumière"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1891", "at": 0, "until": 2},
+          {"kind": "year", "text": "1893", "at": 2, "until": 4},
+          {"kind": "year", "text": "1894", "at": 4, "until": 8},
+          {"kind": "year", "text": "1895", "at": 8, "until": 15.7},
+          {"kind": "say", "text": "Time itself can now be recorded.", "at": 0.5, "until": 7.8},
+          {"kind": "say", "text": "Workers leave a factory, and walk into cinema history.", "at": 8.6, "until": 15.7}
+        ]
+      },
+      "sfx": [
+        {"name": "film/1444", "at": 0, "from": 0.6, "dur": 10.1, "fadeIn": 0.1, "fadeOut": 0.6, "over": -6},
+        {"name": "camera/1438", "at": 0, "every": 2, "times": 4, "over": -8},
+        {"name": "cinematic/498", "at": 8, "over": 4},
+        {"name": "impact/2148", "at": 8, "over": 0}
+      ]
+    },
+    {
+      "id": "xray",
+      "no": 11,
+      "label": "X-rays",
+      "chapter": "X-rays and flight",
+      "beats": 14,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "roentgen-hand", "at": 0, "beats": 6, "cam": [[0.5, 0.5, 1.03], [0.5, 0.38, 1.08]], "flash": 0.95, "tag": "Original X-ray print, 1895 · Wilhelm Röntgen"},
+          {"photo": "roentgen-hand", "at": 6, "beats": 8, "frame": "right", "w": 860, "cam": [[0.5, 0.48, 1.0], [0.5, 0.47, 1.07]], "tag": "Original X-ray print, 1895 · Wilhelm Röntgen"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1895", "at": 0.3, "until": 13.7},
+          {"kind": "say", "text": "Röntgen photographs the inside of a hand.", "at": 0.8, "until": 5.8},
+          {"kind": "say", "text": "It is his wife's. “I have seen my death,” she reportedly said.", "at": 6.5, "until": 13.7}
+        ]
+      },
+      "sfx": [
+        {"name": "electric/2592", "at": -0.3, "dur": 2.2, "fadeOut": 0.9, "over": -8},
+        {"name": "cinematic/498", "at": 0, "over": 5},
+        {"name": "impact/2148", "at": 0, "over": 1},
+        {"name": "cinematic/498", "at": 6, "rate": 0.85, "over": 4}
+      ]
+    },
+    {
+      "id": "flight",
+      "no": 12,
+      "label": "Flight",
+      "beats": 16,
+      "templateData": {
+        "template": "comparison",
+        "shots": [
+          {"photo": "wright-1903", "at": 0, "beats": 9, "cam": [[0.5, 0.44, 1.2], [0.585, 0.4, 1.42]], "tag": "Original photograph, 17 December 1903 · Library of Congress"},
+          {"clip": "airliner", "at": 9, "beats": 7, "flip": true, "cam": [[0.5, 0.57, 1.2], [0.583, 0.583, 1.24]], "tag": "Modern footage · Airbus A330, wingspan 60 m"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1903", "at": 0.3, "until": 15.7},
+          {"kind": "say", "text": "Twelve seconds in the air.", "at": 0.8, "until": 8.7},
+          {"kind": "note", "text": "The whole flight covered 120 feet (37 m)", "at": 2.2, "until": 8.7},
+          {"kind": "say", "text": "This plane's wings are wider than that first flight.", "at": 9.6, "until": 15.7}
+        ]
+      },
+      "recordings": [
+        {"file": "klip:airliner", "at": 8.6, "from": 18.6, "dur": 4.7, "db": -20, "fadeIn": 0.6, "fadeOut": 0.5}
+      ],
+      "sfx": [
+        {"name": "wind/2658", "at": 0, "from": 4, "dur": 5.7, "fadeIn": 0.3, "fadeOut": 0.4, "over": -7},
+        {"name": "auto", "at": 9, "over": 1}
+      ],
+      "duck": [
+        {"at": 8.6, "until": 15.6, "db": -4, "attack": 0.5, "release": 0.6}
+      ]
+    },
+    {
+      "id": "penicillin",
+      "no": 13,
+      "label": "Medicine",
+      "chapter": "Penicillin and the transistor",
+      "beats": 12,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"photo": "fleming", "at": 0, "beats": 7, "frame": "right", "w": 1240, "cam": [[0.48, 0.3, 1.0], [0.6, 0.56, 1.24]], "ease": "inout", "tag": "Alexander Fleming, 1943 · Imperial War Museums"},
+          {"clip": "microscope", "at": 7, "beats": 5, "cam": [[0.5, 0.5, 1.0], [0.48, 0.5, 1.07]], "tag": "Modern footage"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1928", "at": 0.3, "until": 11.7},
+          {"kind": "say", "text": "Mould ruins an experiment. Fleming looks closer.", "at": 0.8, "until": 6.8},
+          {"kind": "say", "text": "Penicillin will save hundreds of millions of lives.", "at": 7.3, "until": 11.7}
+        ]
+      },
+      "sfx": [
+        {"name": "auto", "at": 0, "over": 1},
+        {"name": "glass/1527", "at": 1.4, "pan": 0.3, "over": -2},
+        {"name": "cinematic/677", "at": 7, "over": 1}
+      ]
+    },
+    {
+      "id": "transistor",
+      "no": 14,
+      "label": "Transistor",
+      "beats": 15,
+      "templateData": {
+        "template": "stat-hero",
+        "shots": [
+          {"photo": "transistor", "at": 0, "beats": 4.5, "frame": "right", "w": 1440, "cam": [[0.47, 0.4, 1.02], [0.47, 0.4, 1.2]], "tag": "Replica of the first transistor · photo: Windell Oskay (CC BY 2.0)"},
+          {"photo": "mos6502", "at": 4.5, "beats": 4.5, "cam": [[0.5, 0.34, 1.0], [0.5, 0.62, 1.05]], "dim": 0.12, "tag": "MOS 6502 chip · photo: Pauli Rautakorpi (CC BY 3.0)"},
+          {"clip": "servers", "at": 9, "beats": 6, "cam": [[0.5, 0.5, 1.0], [0.52, 0.5, 1.06]], "tag": "Modern footage"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1947", "at": 0.2, "until": 4.5},
+          {"kind": "year", "text": "1975", "at": 4.5, "until": 9},
+          {"kind": "year", "text": "2026", "at": 9, "until": 14.7},
+          {"kind": "counter", "text": "transistor|transistors in one processor", "at": 0.5, "until": 14.7, "steps": [[0.5, 1], [4.5, 4528], [9, 336000000000]]}
+        ]
+      },
+      "recordings": [
+        {"file": "klip:servers", "at": 9, "from": 0.5, "dur": 3.8, "db": -27.5, "fadeIn": 0.1, "fadeOut": 0.5}
+      ],
+      "sfx": [
+        {"name": "switch/2579", "at": 0, "over": 1},
+        {"name": "cinematic/498", "at": 4.5, "over": 4},
+        {"name": "impact/2148", "at": 4.5, "over": 0},
+        {"name": "auto", "at": 9, "over": 5},
+        {"name": "electric/3122", "at": 9.1, "from": 0.5, "dur": 1.6, "fadeOut": 0.5, "over": -13}
+      ]
+    },
+    {
+      "id": "sputnik",
+      "no": 15,
+      "label": "Orbit",
+      "chapter": "Sputnik and Apollo 11",
+      "beats": 10,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "aurora", "at": 0, "beats": 10, "cam": [[0.5, 0.5, 1.0], [0.5, 0.52, 1.08]], "look": "pulse", "tag": "Sound: Sputnik 1, original signal · View: International Space Station, NASA"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1957", "at": 0.3, "until": 9.7},
+          {"kind": "say", "text": "The first satellite calls home.", "at": 0.9, "until": 9.7}
+        ]
+      },
+      "recordings": [
+        {"file": "1957-sputnik.m4a", "at": 0.35, "from": 0, "dur": 3.65, "loop": 2, "db": -18.5, "fadeIn": 0.02, "fadeOut": 1.4}
+      ],
+      "sfx": [],
+      "duck": [
+        {"at": 0, "until": 9.5, "db": -8, "muffle": 0.4}
+      ]
+    },
+    {
+      "id": "launch",
+      "no": 16,
+      "label": "The Moon",
+      "beats": 25,
+      "progress": false,
+      "templateData": {
+        "template": "hook",
+        "shots": [
+          {"black": true, "at": 0, "beats": 0.52},
+          {"clip": "fire-sparks", "at": 0.52, "beats": 1.52, "from": 1.5, "cam": [[0.5, 0.5, 1.1], [0.5, 0.5, 1.2]], "scrim": "none", "dim": 0.35},
+          {"photo": "karampuang", "at": 2.04, "beats": 1.85, "cam": [[0.6, 0.6, 1.4], [0.6, 0.6, 1.55]], "look": "torch", "scrim": "none", "dim": 0.2},
+          {"clip": "liftoff-ignite", "at": 3.89, "beats": 3.71, "cam": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.12]], "scrim": "caption", "dim": 0.1, "tag": "Apollo 11, 16 July 1969 · original film and countdown, NASA"},
+          {"photo": "galileo-moon", "at": 7.6, "beats": 1.47, "cam": [[0.6, 0.352, 1.5], [0.6, 0.352, 1.65]], "scrim": "none", "dim": 0.3},
+          {"horse": "gallop", "at": 9.07, "beats": 1.52, "cam": [[0.5, 0.47, 1.05], [0.5, 0.47, 1.15]], "scrim": "none", "dim": 0.35},
+          {"photo": "edison-bulb", "at": 10.59, "beats": 1.38, "cam": [[0.49, 0.36, 1.0], [0.49, 0.36, 1.1]], "look": "bulb", "scrim": "none", "dim": 0.2},
+          {"photo": "roentgen-hand", "at": 11.97, "beats": 1.61, "cam": [[0.46, 0.4, 1.12], [0.46, 0.4, 1.24]], "scrim": "none", "dim": 0.45},
+          {"photo": "wright-1903", "at": 13.58, "beats": 1.66, "cam": [[0.55, 0.4, 1.3], [0.55, 0.4, 1.42]], "scrim": "none", "dim": 0.35},
+          {"photo": "transistor", "at": 15.24, "beats": 1.5, "cam": [[0.47, 0.4, 1.1], [0.47, 0.4, 1.22]], "scrim": "none", "dim": 0.4},
+          {"black": true, "at": 16.74, "beats": 0.26},
+          {"clip": "liftoff-zero", "at": 17, "beats": 4.2, "cam": [[0.5, 0.62, 1.0], [0.5, 0.56, 1.06]], "flash": 0.7, "scrim": "caption", "tag": "Apollo 11, 16 July 1969 · original film and countdown, NASA"},
+          {"clip": "liftoff-rise", "at": 21.2, "beats": 3.8, "cam": [[0.52, 0.5, 1.04], [0.52, 0.36, 1.16]], "scrim": "caption", "tag": "Apollo 11, 16 July 1969 · original film and countdown, NASA"}
+        ],
+        "text": [
+          {"kind": "count", "text": "10", "at": 0.52, "until": 2.04},
+          {"kind": "count", "text": "9", "at": 2.04, "until": 3.89},
+          {"kind": "center", "text": "“Ignition sequence start.”", "at": 4, "until": 7.5},
+          {"kind": "count", "text": "6", "at": 7.6, "until": 9.07},
+          {"kind": "count", "text": "5", "at": 9.07, "until": 10.59},
+          {"kind": "count", "text": "4", "at": 10.59, "until": 11.97},
+          {"kind": "count", "text": "3", "at": 11.97, "until": 13.58},
+          {"kind": "count", "text": "2", "at": 13.58, "until": 15.24},
+          {"kind": "count", "text": "1", "at": 15.24, "until": 16.74},
+          {"kind": "center", "text": "“All engine running.”", "at": 18.2, "until": 20.9},
+          {"kind": "center", "text": "“Liftoff. We have a liftoff.”", "at": 21.3, "until": 24.8}
+        ]
+      },
+      "recordings": [
+        {"file": "1969-hitung-mundur.m4a", "at": 0, "from": 2.913, "dur": 15.95, "db": -13.5, "fadeIn": 0.1, "fadeOut": 0.4, "af": "highpass=f=140,lowpass=f=5500"}
+      ],
+      "sfx": [
+        {"name": "cinematic/498", "at": 0.52, "over": -3},
+        {"name": "cinematic/498", "at": 2.04, "over": -3},
+        {"name": "cinematic/498", "at": 7.6, "over": -3},
+        {"name": "cinematic/498", "at": 9.07, "over": -3},
+        {"name": "cinematic/498", "at": 10.59, "over": -2},
+        {"name": "cinematic/498", "at": 11.97, "over": -2},
+        {"name": "cinematic/498", "at": 13.58, "over": -1},
+        {"name": "cinematic/498", "at": 15.24, "over": -1},
+        {"name": "engine/1720", "at": 3.6, "dur": 8.9, "fadeIn": 3, "fadeOut": 0.05, "rate": 0.8, "over": -9},
+        {"name": "cinematic/2901", "at": 17, "over": 7},
+        {"name": "engine/1720", "at": 17, "dur": 6, "fadeIn": 0.05, "fadeOut": 1.4, "rate": 0.8, "over": -2}
+      ],
+      "duck": [
+        {"at": 0, "until": 25, "db": -5}
+      ]
+    },
+    {
+      "id": "landing",
+      "beats": 28,
+      "progress": false,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "landing-descent", "at": 0, "beats": 12, "frame": "right", "w": 1330, "cam": [[0.5, 0.5, 1.0], [0.52, 0.52, 1.06]], "fadeIn": 0.8, "tag": "Original film and radio, 20 July 1969 · NASA"},
+          {"clip": "landing-surface", "at": 12, "beats": 16, "frame": "right", "w": 1330, "cam": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.06]], "flash": 0.2, "tag": "Original film and radio, 20 July 1969 · NASA"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1969", "at": 0.6, "until": 27.7},
+          {"kind": "quote", "text": "“Twenty feet, down a half.”", "by": "Buzz Aldrin", "at": 1.95, "until": 4.75},
+          {"kind": "quote", "text": "“Thirty seconds.”", "by": "Houston is counting the fuel", "at": 4.9, "until": 10.4},
+          {"kind": "quote", "text": "“Drifting forward just a little bit.”", "by": "Buzz Aldrin", "at": 5.8, "until": 10.4, "under": true},
+          {"kind": "quote", "text": "“Contact light.”", "by": "Buzz Aldrin", "at": 10.7, "until": 12.7},
+          {"kind": "quote", "text": "“Tranquility Base here.”", "by": "Neil Armstrong", "at": 13.05, "until": 15.45},
+          {"kind": "quote", "text": "“The Eagle has landed.”", "by": "Neil Armstrong", "at": 15.5, "until": 17.8},
+          {"kind": "quote", "text": "“Roger, Tranquility. We copy you on the ground.”", "by": "Houston", "at": 17.95, "until": 22.75},
+          {"kind": "quote", "text": "“You got a bunch of guys about to turn blue. We're breathing again.”", "by": "Houston", "at": 22.85, "until": 27.9}
+        ]
+      },
+      "recordings": [
+        {"file": "1969-pendaratan.m4a", "at": 1.87, "from": 4.85, "dur": 6.55, "db": -15.5, "fadeIn": 0.1, "fadeOut": 0.15, "af": "highpass=f=200,lowpass=f=4500"},
+        {"file": "1969-pendaratan.m4a", "at": 12.87, "from": 19.05, "dur": 9.35, "db": -14.5, "fadeIn": 0.15, "fadeOut": 0.3, "af": "highpass=f=200,lowpass=f=4500"}
+      ],
+      "sfx": [
+        {"name": "heart/490", "at": 0, "every": 2, "times": 6, "over": 3}
+      ]
+    },
+    {
+      "id": "step",
+      "chapter": "One small step",
+      "beats": 16,
+      "progress": false,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "first-step", "at": 0, "beats": 16, "frame": "right", "w": 1520, "cam": [[0.5, 0.5, 1.0], [0.52, 0.52, 1.1]], "fadeIn": 0.3, "tag": "Original live television, 20 July 1969 · NASA"}
+        ],
+        "text": [
+          {"kind": "quote", "text": "“That's one small step for man,", "by": "Neil Armstrong", "at": 2.4, "until": 6.7},
+          {"kind": "say", "text": "650 million people are watching.", "at": 7.1, "until": 10.3},
+          {"kind": "quote", "text": "one giant leap for mankind.”", "by": "Neil Armstrong", "at": 10.7, "until": 15.8}
+        ]
+      },
+      "recordings": [
+        {"file": "1969-langkah-pertama.m4a", "at": 2.25, "from": 10.42, "dur": 8.75, "db": -14.5, "fadeIn": 0.15, "fadeOut": 0.4, "af": "highpass=f=200,lowpass=f=4500"}
+      ],
+      "sfx": []
+    },
+    {
+      "id": "voyager",
+      "no": 17,
+      "label": "Deep space",
+      "chapter": "Voyager and gravitational waves",
+      "beats": 12,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "voyager-launch", "at": 0, "beats": 4.5, "cam": [[0.5, 0.5, 1.0], [0.54, 0.42, 1.1]], "tag": "Original film, 5 September 1977 · NASA/JPL"},
+          {"clip": "jupiter-voyager", "at": 4.5, "beats": 7.5, "cam": [[0.5, 0.5, 1.0], [0.5365, 0.5, 1.25]], "tag": "Jupiter by Voyager 1, 1979 · Sound: its plasma wave data, 2013 · NASA/JPL, Univ. of Iowa"}
+        ],
+        "text": [
+          {"kind": "year", "text": "1977", "at": 0.2, "until": 11.7},
+          {"kind": "say", "text": "Voyager 1 leaves Earth.", "at": 0.6, "until": 4.4},
+          {"kind": "say", "text": "It never stopped. Today it is one light-day away.", "at": 5, "until": 11.7},
+          {"kind": "note", "text": "You are hearing interstellar space", "at": 6.6, "until": 11.7}
+        ]
+      },
+      "recordings": [
+        {"file": "2013-voyager-antarbintang.mp3", "at": 5.2, "from": 12.9, "dur": 4.3, "db": -18.5, "fadeIn": 0.8, "fadeOut": 0.4}
+      ],
+      "sfx": [
+        {"name": "engine/1720", "at": 0, "from": 1, "dur": 2.9, "fadeIn": 0.2, "fadeOut": 0.6, "rate": 0.9, "over": -2},
+        {"name": "auto", "at": 4.5, "over": 1}
+      ],
+      "duck": [
+        {"at": 5, "until": 11.7, "db": -9, "muffle": 0.4}
+      ]
+    },
+    {
+      "id": "gravity",
+      "no": 18,
+      "label": "Gravitational waves",
+      "beats": 8,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"wave": "gw", "at": 0, "beats": 8, "tag": "Real LIGO data (GW150914), pitch raised so we can hear it"}
+        ],
+        "text": [
+          {"kind": "year", "text": "2015", "at": 0.2, "until": 7.9},
+          {"kind": "say", "text": "Two black holes collide. We hear it.", "at": 0.5, "until": 7.9}
+        ]
+      },
+      "recordings": [
+        {"file": "2015-gw150914-dinaikkan.wav", "at": 2.35, "from": 0.7, "dur": 1.75, "db": -14.5, "fadeIn": 0.5, "fadeOut": 0.2},
+        {"file": "2015-gw150914-asli.wav", "at": 2.35, "from": 0.7, "dur": 1.75, "db": -15.5, "fadeIn": 0.5, "fadeOut": 0.2},
+        {"file": "2015-gw150914-dinaikkan.wav", "at": 5.35, "from": 0.7, "dur": 1.75, "db": -12.5, "fadeIn": 0.4, "fadeOut": 0.2},
+        {"file": "2015-gw150914-asli.wav", "at": 5.35, "from": 0.7, "dur": 1.75, "db": -13.5, "fadeIn": 0.4, "fadeOut": 0.2}
+      ],
+      "sfx": [],
+      "duck": [
+        {"at": 0.5, "until": 7.6, "db": -7, "muffle": 0.3, "release": 0.25}
+      ]
+    },
+    {
+      "id": "mars",
+      "no": 19,
+      "label": "Mars",
+      "chapter": "First flight on Mars",
+      "beats": 20,
+      "templateData": {
+        "template": "comparison",
+        "shots": [
+          {"clip": "ingenuity", "at": 0, "beats": 10.5, "cam": [[0.42, 0.74, 1.4], [0.42, 0.5, 1.4]], "ease": "inout", "flash": 0.5, "tag": "Ingenuity, 19 April 2021 · NASA/JPL-Caltech/ASU/MSSS"},
+          {"clip": "ingenuity-navcam", "at": 10.5, "beats": 3.5, "cam": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.1]], "tag": "Ingenuity's camera, 2022 · Sound: SuperCam microphone, 30 April 2021 · NASA/JPL-Caltech"},
+          {"photo": "wright-1903", "at": 14, "beats": 6, "cam": [[0.45, 0.38, 1.9], [0.55, 0.4, 1.45]], "ease": "out", "flash": 0.35, "tag": "Original photograph, 17 December 1903 · Library of Congress"}
+        ],
+        "text": [
+          {"kind": "year", "text": "2021", "at": 0.3, "until": 19.7},
+          {"kind": "say", "text": "The first powered flight on another world.", "at": 0.9, "until": 10.1},
+          {"kind": "note", "text": "39 seconds above Mars", "at": 2.6, "until": 10.1},
+          {"kind": "say", "text": "This is how it sounds.", "at": 10.7, "until": 13.8},
+          {"kind": "note", "text": "Recorded on Mars by the Perseverance rover", "at": 11.2, "until": 13.8},
+          {"kind": "say", "text": "On board: a piece of the Wright brothers' plane.", "at": 14.4, "until": 19.7}
+        ]
+      },
+      "recordings": [
+        {"file": "2021-ingenuity-di-mars.mp3", "at": 10.45, "from": 20, "dur": 2.25, "db": -13.5, "fadeIn": 0.12, "fadeOut": 0.1, "af": "volume=10dB,asoftclip=type=tanh:oversample=4"}
+      ],
+      "sfx": [
+        {"name": "cinematic/498", "at": 0, "over": 6},
+        {"name": "impact/2148", "at": 0, "over": 2},
+        {"name": "camera/1438", "at": 14, "over": -1},
+        {"name": "cinematic/498", "at": 14, "over": 4}
+      ],
+      "duck": [
+        {"at": 10.4, "until": 13.85, "db": -17, "muffle": 0.9, "attack": 0.1, "release": 0.12}
+      ]
+    },
+    {
+      "id": "webb",
+      "no": 20,
+      "label": "The oldest light",
+      "chapter": "The oldest light",
+      "beats": 16,
+      "templateData": {
+        "template": "callout",
+        "shots": [
+          {"clip": "webb-cliffs", "at": 0, "beats": 5, "cam": [[0.5, 0.5, 1.0], [0.5, 0.48, 1.08]], "tag": "Cosmic Cliffs, James Webb Space Telescope · NASA, ESA, CSA, STScI"},
+          {"photo": "webb-deep-field", "at": 5, "beats": 11, "cam": [[0.56, 0.5, 2.3], [0.5, 0.49, 1.02]], "ease": "out", "flash": 0.25, "tag": "Webb's First Deep Field, 2022 · NASA, ESA, CSA, STScI"}
+        ],
+        "text": [
+          {"kind": "year", "text": "2022", "at": 0.3, "until": 15.7},
+          {"kind": "say", "text": "The Webb telescope opens its eye.", "at": 0.8, "until": 4.8},
+          {"kind": "say", "text": "Almost every speck is a galaxy.", "at": 5.6, "until": 10.2},
+          {"kind": "say", "text": "Some of this light left 13 billion years ago.", "at": 10.6, "until": 15.7}
+        ]
+      },
+      "sfx": [
+        {"name": "auto", "at": 0, "over": 1},
+        {"name": "cinematic/498", "at": 5, "over": 5},
+        {"name": "cinematic/677", "at": 5, "over": 0}
+      ]
+    },
+    {
+      "id": "pairs",
+      "chapter": "Every discovery starts the next one",
+      "beats": 28,
+      "progress": false,
+      "templateData": {
+        "template": "comparison",
+        "shots": [
+          {"clip": "fire-sparks", "at": 0, "beats": 2, "from": 2, "cam": [[0.5, 0.5, 1.05], [0.5, 0.5, 1.12]], "scrim": "bottom"},
+          {"clip": "liftoff-flame", "at": 2, "beats": 2, "cam": [[0.52, 0.8, 1.0], [0.52, 0.7, 1.05]], "scrim": "corner", "flash": 0.2},
+          {"photo": "cuneiform", "at": 4, "beats": 2, "cam": [[0.5, 0.36, 1.25], [0.5, 0.36, 1.33]], "scrim": "bottom"},
+          {"photo": "mos6502", "at": 6, "beats": 2, "cam": [[0.5, 0.5, 1.0], [0.5, 0.5, 1.08]], "scrim": "bottom", "flash": 0.2},
+          {"photo": "galileo-moon", "at": 8, "beats": 2, "cam": [[0.6, 0.38, 1.5], [0.6, 0.38, 1.6]], "scrim": "bottom"},
+          {"clip": "moon-flag", "at": 10, "beats": 2, "cam": [[0.5, 0.5, 1.0], [0.52, 0.45, 1.07]], "scrim": "corner", "flash": 0.2},
+          {"clip": "amoeba", "at": 12, "beats": 2, "from": 1.5, "cam": [[0.5, 0.42, 1.0], [0.5, 0.42, 1.06]], "scrim": "bottom"},
+          {"photo": "webb-deep-field", "at": 14, "beats": 2, "cam": [[0.5, 0.5, 1.2], [0.5, 0.5, 1.12]], "scrim": "bottom", "flash": 0.2},
+          {"wave": "1860", "at": 16, "beats": 2, "scrim": "none"},
+          {"wave": "gw", "at": 18, "beats": 2, "scrim": "none", "flash": 0.2},
+          {"photo": "wright-1903", "at": 20, "beats": 2, "cam": [[0.55, 0.42, 1.25], [0.55, 0.42, 1.33]], "scrim": "bottom"},
+          {"clip": "ingenuity", "at": 22, "beats": 2, "from": 5.2, "cam": [[0.5, 0.48, 1.7], [0.5, 0.46, 1.85]], "scrim": "bottom", "flash": 0.2},
+          {"clip": "city-lights", "at": 24, "beats": 4, "cam": [[0.5, 0.4, 1.0], [0.5, 0.36, 1.1]], "scrim": "bottom", "flash": 0.45, "fadeOut": 1}
+        ],
+        "text": [
+          {"kind": "word", "text": "A spark.", "at": 0.05, "until": 2},
+          {"kind": "word", "text": "A rocket.", "at": 2.05, "until": 4},
+          {"kind": "word", "text": "A clay tablet.", "at": 4.05, "until": 6},
+          {"kind": "word", "text": "A microchip.", "at": 6.05, "until": 8},
+          {"kind": "word", "text": "A drawing of the Moon.", "at": 8.05, "until": 10},
+          {"kind": "word", "text": "A flag on it.", "at": 10.05, "until": 12},
+          {"kind": "word", "text": "A drop of water.", "at": 12.05, "until": 14},
+          {"kind": "word", "text": "A sea of galaxies.", "at": 14.05, "until": 16},
+          {"kind": "word", "text": "A song on paper.", "at": 16.05, "until": 18},
+          {"kind": "word", "text": "The sound of black holes.", "at": 18.05, "until": 20},
+          {"kind": "word", "text": "Twelve seconds.", "at": 20.05, "until": 22},
+          {"kind": "word", "text": "Another planet.", "at": 22.05, "until": 24},
+          {"kind": "word", "text": "Every discovery starts the next one.", "at": 24.2, "until": 27.8}
+        ]
+      },
+      "recordings": [
+        {"file": "batu-api.mp3", "at": 0, "from": 1.45, "dur": 0.35, "db": -18, "fadeIn": 0.01, "fadeOut": 0.1, "af": "alimiter=limit=0.3:attack=0.3:release=30:level=false,lowpass=f=8000"},
+        {"file": "1969-pendaratan.m4a", "at": 10.15, "from": 29.05, "dur": 0.26, "db": -18.5, "fadeIn": 0.005, "fadeOut": 0.02},
+        {"file": "1860-au-clair-de-la-lune.mp3", "at": 16.05, "from": 1.1, "dur": 1.2, "db": -13.5, "fadeOut": 0.12},
+        {"file": "2015-gw150914-dinaikkan.wav", "at": 18, "from": 1.5, "dur": 0.65, "db": -12.5, "fadeIn": 0.1, "fadeOut": 0.1},
+        {"file": "2021-ingenuity-di-mars.mp3", "at": 22.05, "from": 20, "dur": 1.15, "db": -14.5, "fadeIn": 0.05, "fadeOut": 0.1, "af": "volume=10dB,asoftclip=type=tanh:oversample=4"}
+      ],
+      "sfx": [
+        {"name": "fire/1345", "at": 0.35, "over": 2},
+        {"name": "cinematic/498", "at": 2, "every": 4, "times": 6, "over": 5},
+        {"name": "impact/2148", "at": 2, "every": 4, "times": 6, "over": 1},
+        {"name": "engine/1714", "at": 2.2, "over": 3},
+        {"name": "impact/756", "at": 4, "rate": 0.85, "over": 1},
+        {"name": "electric/2597", "at": 6, "over": -1},
+        {"name": "paper/2367", "at": 8.1, "dur": 0.8, "over": -3},
+        {"name": "water/3179", "at": 12, "over": 1},
+        {"name": "alert/2604", "at": 14.3, "over": 0},
+        {"name": "camera/1438", "at": 20, "over": -1},
+        {"name": "cinematic/2901", "at": 24, "over": 8}
+      ],
+      "duck": [
+        {"at": 16, "until": 17.85, "db": -9, "muffle": 0.6, "attack": 0.08, "release": 0.12},
+        {"at": 18, "until": 19.6, "db": -7, "muffle": 0.3, "attack": 0.08, "release": 0.2},
+        {"at": 22, "until": 23.7, "db": -9, "muffle": 0.5, "attack": 0.08, "release": 0.15}
+      ]
+    },
+    {
+      "id": "end",
+      "chapter": "What will we find next?",
+      "beats": 35,
+      "progress": false,
+      "templateData": {
+        "template": "outro",
+        "shots": [
+          {"clip": "fire-end", "at": 0, "beats": 13, "cam": [[0.5, 0.5, 1.12], [0.5, 0.52, 1.0]], "fadeIn": 0.6, "scrim": "bottom"},
+          {"clip": "night-trees", "at": 11.5, "beats": 13.5, "cam": [[0.5, 0.5, 1.0], [0.5, 0.45, 1.08]], "fadeIn": 1.5, "scrim": "bottom"},
+          {"clip": "night-stars", "at": 23.5, "beats": 11.5, "cam": [[0.5, 0.5, 1.0], [0.5, 0.47, 1.06]], "fadeIn": 1.5, "fadeOut": 3.5, "dim": 0.45, "scrim": "none"}
+        ],
+        "text": [
+          {"kind": "word", "text": "It all began with a spark.", "at": 1.6, "until": 10.6},
+          {"kind": "word", "text": "What will we find next?", "at": 13.6, "until": 22.8},
+          {"kind": "credits", "text": "The footage, photographs and voices are real. Sound effects were added.|Every source is in the description.|Music: “Filaments” by Scott Buckley (CC BY 4.0)", "at": 25, "until": 34}
+        ]
+      },
+      "recordings": [
+        {"file": "klip:fire-camp", "at": 0, "from": 8.5, "dur": 8.4, "db": -29.5, "fadeIn": 0.6, "fadeOut": 1.5, "af": "acompressor=threshold=-38dB:ratio=5:attack=0.1:release=60:makeup=12dB,volume=8dB,alimiter=limit=0.1:attack=0.5:release=25:level=false,lowpass=f=9000"}
+      ],
+      "sfx": [
+        {"name": "auto", "at": 12.5, "over": -2}
+      ]
+    }
+  ]
+}

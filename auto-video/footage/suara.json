@@ -1,0 +1,13 @@
+{
+ "musik-filaments.mp3": {"title": "\"Filaments\" (music)", "author": "Scott Buckley", "license": "CC BY 4.0", "url": "https://www.scottbuckley.com.au/library/filaments/"},
+ "batu-api.mp3": {"title": "Flint strike (Freesound 539973)", "author": "Za-Games", "license": "CC0", "url": "https://freesound.org/s/539973/"},
+ "1860-au-clair-de-la-lune.mp3": {"title": "\"Au clair de la lune\", phonautogram, 9 April 1860", "author": "É.-L. Scott de Martinville / First Sounds", "license": "Public domain", "url": "https://commons.wikimedia.org/wiki/File:Au_Clair_de_la_Lune_(1860).ogg"},
+ "1957-sputnik.m4a": {"title": "Sputnik 1 radio signal, October 1957", "author": "NASA", "license": "Public domain (NASA)", "url": "https://commons.wikimedia.org/wiki/File:Sputnik_beep.ogg"},
+ "1969-hitung-mundur.m4a": {"title": "Apollo 11 launch commentary, 16 July 1969", "author": "NASA", "license": "Public domain (NASA)", "url": "https://apollojournals.org/afj/ap11fj/01launch.html"},
+ "1969-pendaratan.m4a": {"title": "Apollo 11 landing, air-to-ground radio, 20 July 1969", "author": "NASA", "license": "Public domain (NASA)", "url": "https://apollojournals.org/alsj/a11/a11.landing.html"},
+ "1969-langkah-pertama.m4a": {"title": "Apollo 11, first step, 20 July 1969", "author": "NASA", "license": "Public domain (NASA)", "url": "https://apollojournals.org/alsj/a11/a11.step.html"},
+ "2013-voyager-antarbintang.mp3": {"title": "Voyager 1 plasma waves in interstellar space, 2012-2013 (PIA17045)", "author": "NASA/JPL-Caltech, University of Iowa", "license": "Public domain (NASA)", "url": "https://www.jpl.nasa.gov/images/pia17045-voyager-captures-sounds-of-interstellar-space/"},
+ "2015-gw150914-asli.wav": {"title": "Gravitational wave GW150914, detector data, 14 September 2015", "author": "LIGO Scientific Collaboration, Virgo and KAGRA / GWOSC", "license": "CC BY 4.0", "url": "https://gwosc.org/"},
+ "2015-gw150914-dinaikkan.wav": {"title": "Gravitational wave GW150914, pitch raised", "author": "LIGO Scientific Collaboration, Virgo and KAGRA / GWOSC", "license": "CC BY 4.0", "url": "https://gwosc.org/"},
+ "2021-ingenuity-di-mars.mp3": {"title": "Ingenuity's fourth flight, SuperCam microphone, 30 April 2021", "author": "NASA/JPL-Caltech/ASU/MSSS/LANL/CNES/CNRS/ISAE-SUPAERO", "license": "Public domain (NASA)", "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-captures-video-audio-of-fourth-ingenuity-flight/"}
+}

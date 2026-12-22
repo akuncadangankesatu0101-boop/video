@@ -1,0 +1,443 @@
+{
+ "fire-sparks": {
+  "repo": "OctopusLian/fyouku",
+  "path": "fyouku/static/video/coverr-sparks-of-bonfire-1573980240958.mp4",
+  "in": 0.5,
+  "dur": 6.5,
+  "grade": "eq=contrast=1.05:saturation=0.92:gamma=0.97",
+  "title": "Sparks of bonfire",
+  "author": "Coverr",
+  "license": "Coverr License",
+  "url": "https://coverr.co/license"
+ },
+ "fire-end": {
+  "repo": "OctopusLian/fyouku",
+  "path": "fyouku/static/video/coverr-sparks-of-bonfire-1573980240958.mp4",
+  "in": 8.6,
+  "dur": 8.6,
+  "grade": "eq=contrast=1.05:saturation=0.92:gamma=0.97",
+  "title": "Sparks of bonfire",
+  "author": "Coverr",
+  "license": "Coverr License",
+  "url": "https://coverr.co/license"
+ },
+ "fire-camp": {
+  "repo": "Milla-Jesso/video-player",
+  "path": "Campfire - 45969.mp4",
+  "in": 2.6,
+  "dur": 6.5,
+  "grade": "eq=contrast=1.06:saturation=0.9:brightness=-0.03",
+  "title": "Campfire (45969)",
+  "author": "Pixabay",
+  "license": "Pixabay Content License",
+  "url": "https://pixabay.com/service/license-summary/"
+ },
+ "night-stars": {
+  "repo": "ArghajitSaha/100DaysofProject",
+  "path": "1st Project/production_id_4911644 (1080p).mp4",
+  "in": 0.6,
+  "dur": 8,
+  "grade": "eq=contrast=1.12:brightness=-0.09:saturation=0.9,colorbalance=rm=.04:bm=-.06",
+  "title": "A time-lapse of a night sky",
+  "author": "Dmitry Varennikov / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/a-time-lapse-of-a-night-sky-4911644/"
+ },
+ "book-pages": {
+  "repo": "hemanth8705/HAYYat",
+  "path": "1793334-hd_1920_1080_30fps.mp4",
+  "in": 8.2,
+  "dur": 5.4,
+  "grade": "eq=contrast=1.12:brightness=-0.10:saturation=0.85,colorbalance=rm=.05:bm=-.06",
+  "title": "Person turning the pages of a book",
+  "author": "Miguel Á. Padriñán / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/person-turning-the-pages-of-a-book-1793334/"
+ },
+ "moon-telescope": {
+  "repo": "SAGETOAD-source/money",
+  "path": "files/assets/ai_videos/37723924.mp4",
+  "in": 11,
+  "dur": 8.6,
+  "size": "1200x1200",
+  "grade": "eq=contrast=1.12:brightness=-0.025",
+  "title": "Crescent Moon viewed through telescope (37723924)",
+  "author": "Earth Photart / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/crescent-moon-viewed-through-telescope-37723924/",
+  "pre": "pad=1500:1920:210:0:black,perspective=x0='7.4*in/29.04':y0='-2.6*in/29.04':x1='W+7.4*in/29.04':y1='-2.6*in/29.04':x2='7.4*in/29.04':y2='H-2.6*in/29.04':x3='W+7.4*in/29.04':y3='H-2.6*in/29.04':interpolation=cubic:eval=frame,crop=1200:1200:33:656,hflip,rotate=122*PI/180:c=black",
+  "note": "Teleskopnya memakai cermin diagonal, jadi gambarnya terbalik; di sini dibalik lagi dan diputar sampai utara di atas."
+ },
+ "jupiter-voyager": {
+  "repo": "Computerization/Deep-Space-Odyssey-Piloting-a-Probe-Across-the-Cosmos",
+  "path": "assets/archive/end-jupiter.mp4",
+  "in": 0,
+  "dur": 5.2,
+  "speed": 1.65,
+  "blend": true,
+  "pre": "select='not(eq(n,3)+eq(n,6)+eq(n,19)+eq(n,27)+eq(n,36)+eq(n,38))',scale=1080:1080:flags=lanczos,pad=1920:1080:770:0:black",
+  "grade": "eq=contrast=1.08,colorbalance=rm=.05:gm=.01:bm=-.05:rh=.04:bh=-.05",
+  "title": "Voyager 1 approaches Jupiter, 1979 (PIA02855)",
+  "author": "NASA/JPL",
+  "license": "Public domain (NASA)",
+  "url": "https://science.nasa.gov/resource/voyager-blue-movie/",
+  "note": "Enam bingkai asli yang datanya terpotong di sisi kanan dilewati; celahnya diisi peleburan bingkai tetangganya."
+ },
+ "amoeba": {
+  "repo": "AndrewGYork/remote_refocus",
+  "path": "images/Amoeba/figure.mp4",
+  "dur": 6.2,
+  "crop": "308:308:290:28",
+  "size": "1040x1040",
+  "grade": "hqdn3d=2:1:3:3,eq=contrast=1.08:brightness=0.02",
+  "title": "Amoeba proteus, DIC microscopy",
+  "author": "Millett-Sikking et al., Remote refocus (2018)",
+  "license": "CC BY 4.0",
+  "url": "https://andrewgyork.github.io/remote_refocus/",
+  "in": 0,
+  "frames": [
+   [
+    0,
+    49
+   ],
+   [
+    98,
+    147
+   ],
+   [
+    196,
+    245
+   ]
+  ]
+ },
+ "worm": {
+  "repo": "AndrewGYork/remote_refocus",
+  "path": "images/Worm_DIC/figure.mp4",
+  "in": 0,
+  "dur": 8.2,
+  "crop": "404:404:60:82",
+  "size": "1040x1040",
+  "grade": "eq=contrast=1.1:brightness=0.02",
+  "title": "C. elegans, DIC microscopy",
+  "author": "Millett-Sikking et al., Remote refocus (2018)",
+  "license": "CC BY 4.0",
+  "url": "https://andrewgyork.github.io/remote_refocus/",
+  "frames": [
+   [
+    1,
+    49
+   ],
+   [
+    226,
+    275
+   ],
+   [
+    452,
+    501
+   ],
+   [
+    678,
+    726
+   ]
+  ]
+ },
+ "city-lights": {
+  "repo": "Hamido212/kumo-wallpapers",
+  "path": "loops/nasa/nasa-iss-night-lights.mp4",
+  "in": 0,
+  "dur": 5.4,
+  "grade": "hqdn3d=2:1.5:4:4,eq=gamma=1.5:contrast=1.22:saturation=1.25:brightness=-0.03",
+  "title": "City lights at night from the ISS, Expedition 65",
+  "author": "NASA Johnson Space Center",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/jsc2022m000172_Earth_in_4K_Expedition_65_Edition"
+ },
+ "film-greeting": {
+  "repo": "languel/mediatheque",
+  "path": "items/dickson-greeting-1891/original.mp4",
+  "in": 3.4,
+  "dur": 2.4,
+  "size": "1440x1080",
+  "crop": "900:675:62:46",
+  "title": "Dickson Greeting (1891)",
+  "author": "W. K. L. Dickson / Edison",
+  "license": "Public domain",
+  "url": "https://www.loc.gov/item/00694118/"
+ },
+ "film-blacksmith": {
+  "repo": "languel/mediatheque",
+  "path": "items/edison-blacksmith-scene-1893/original.webm",
+  "in": 4.6,
+  "dur": 6,
+  "realtime": true,
+  "size": "1440x1080",
+  "crop": "560:420:46:34",
+  "title": "Blacksmith Scene (1893)",
+  "author": "W. K. L. Dickson / Edison",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/Category:Blacksmith_Scene"
+ },
+ "film-sneeze": {
+  "repo": "languel/mediatheque",
+  "path": "items/edison-fred-otts-sneeze-1894/original.webm",
+  "in": 13.2,
+  "dur": 6,
+  "size": "1440x1080",
+  "crop": "1200:900:120:90",
+  "title": "Fred Ott's Sneeze (1894)",
+  "author": "W. K. L. Dickson / Edison",
+  "license": "Public domain",
+  "url": "https://www.loc.gov/item/00694192/"
+ },
+ "film-sound": {
+  "repo": "languel/mediatheque",
+  "path": "items/edison-dickson-experimental-sound-film-1894/original.webm",
+  "in": 2,
+  "dur": 6,
+  "size": "1440x1080",
+  "crop": "960:720:216:168",
+  "title": "Dickson Experimental Sound Film (1894-95)",
+  "author": "W. K. L. Dickson / Edison",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Dickson_Experimental_Sound_Film_(1894_or_1895)_Best_Quality.webm"
+ },
+ "film-lyon": {
+  "repo": "languel/mediatheque",
+  "path": "items/la-sortie-de-l-usine-lumiere-a-lyon-i-1895/media.webm",
+  "in": 15,
+  "dur": 8,
+  "size": "1440x1080",
+  "crop": "1256:942:12:9",
+  "title": "La Sortie de l'Usine Lumière à Lyon (1895)",
+  "author": "Louis Lumière / Institut Lumière",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:La_Sortie_de_l%27Usine_Lumi%C3%A8re_%C3%A0_Lyon_I_1895.webm"
+ },
+ "airliner": {
+  "repo": "albertoomaldonadoo/PROYECTO",
+  "path": "proyecto/VIDEO/production_id_3678380 (1080p).mp4",
+  "in": 3.9,
+  "dur": 4.7,
+  "grade": "eq=contrast=1.1:brightness=-0.05:saturation=0.8",
+  "title": "Landing of an airplane, Montreal",
+  "author": "German Korb / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/spotting-the-landing-of-an-airplane-on-the-runway-in-montreal-canada-airport-3678380/"
+ },
+ "microscope": {
+  "repo": "sonalikulal/datascience",
+  "path": "pexels-edward-jenner-4114797-3840x2160-50fps.mp4",
+  "in": 0.6,
+  "dur": 7,
+  "grade": "eq=contrast=1.08:brightness=-0.06:saturation=0.85",
+  "title": "Laboratory microscope (4114797)",
+  "author": "Edward Jenner / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/laboratory-medical-medicine-virus-4114797/"
+ },
+ "servers": {
+  "repo": "Divyesh4683/AWS-Video-Analytics-Streaming-Dashboard",
+  "path": "assets/sample-videos/7140928-uhd_3840_2160_24fps.mp4",
+  "in": 0.2,
+  "dur": 6,
+  "grade": "eq=contrast=1.08:gamma=1.15:saturation=0.9",
+  "title": "Server units in a data center",
+  "author": "MrColo / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/close-up-of-a-cpu-7140928/"
+ },
+ "liftoff-tease": {
+  "repo": "opencoredev/asciicn",
+  "path": "public/examples/video/liftoff.mp4",
+  "in": 1.7,
+  "dur": 2.8,
+  "crop": "626:474:7:5",
+  "size": "1920x1454",
+  "grade": "hqdn3d=1.5:1.5:4:4,unsharp=7:7:0.6,eq=contrast=1.05",
+  "title": "Flight of AS-506 (Apollo 11), 16 July 1969",
+  "author": "NASA / JSC",
+  "license": "Public domain (NASA)",
+  "url": "https://commons.wikimedia.org/wiki/File:Flight_of_AS-506_(Apollo_11)_from_lift-off_to_1_min_after_S-IC_stage_separation,_VJSC_1425D-q1.ogv"
+ },
+ "liftoff-flame": {
+  "repo": "opencoredev/asciicn",
+  "path": "public/examples/video/liftoff.mp4",
+  "in": 12.62,
+  "dur": 1.32,
+  "crop": "626:474:7:5",
+  "size": "1920x1454",
+  "grade": "hqdn3d=1.5:1.5:4:4,unsharp=7:7:0.6,eq=contrast=1.05",
+  "title": "Flight of AS-506 (Apollo 11), 16 July 1969",
+  "author": "NASA / JSC",
+  "license": "Public domain (NASA)",
+  "url": "https://commons.wikimedia.org/wiki/File:Flight_of_AS-506_(Apollo_11)_from_lift-off_to_1_min_after_S-IC_stage_separation,_VJSC_1425D-q1.ogv"
+ },
+ "liftoff-ignite": {
+  "repo": "opencoredev/asciicn",
+  "path": "public/examples/video/liftoff.mp4",
+  "in": 0.0,
+  "dur": 3.2,
+  "crop": "400:225:20:250",
+  "size": "1920x1080",
+  "grade": "hqdn3d=1.5:1.5:4:4,unsharp=7:7:0.6,eq=contrast=1.05",
+  "title": "Flight of AS-506 (Apollo 11), 16 July 1969",
+  "author": "NASA / JSC",
+  "license": "Public domain (NASA)",
+  "url": "https://commons.wikimedia.org/wiki/File:Flight_of_AS-506_(Apollo_11)_from_lift-off_to_1_min_after_S-IC_stage_separation,_VJSC_1425D-q1.ogv"
+ },
+ "liftoff-zero": {
+  "repo": "opencoredev/asciicn",
+  "path": "public/examples/video/liftoff.mp4",
+  "in": 0.9,
+  "dur": 3.2,
+  "crop": "626:474:7:5",
+  "size": "1920x1454",
+  "grade": "hqdn3d=1.5:1.5:4:4,unsharp=7:7:0.6,eq=contrast=1.05",
+  "title": "Flight of AS-506 (Apollo 11), 16 July 1969",
+  "author": "NASA / JSC",
+  "license": "Public domain (NASA)",
+  "url": "https://commons.wikimedia.org/wiki/File:Flight_of_AS-506_(Apollo_11)_from_lift-off_to_1_min_after_S-IC_stage_separation,_VJSC_1425D-q1.ogv",
+  "speed": 1.6
+ },
+ "liftoff-rise": {
+  "repo": "opencoredev/asciicn",
+  "path": "public/examples/video/liftoff.mp4",
+  "in": 6.6,
+  "dur": 3.2,
+  "crop": "626:474:7:5",
+  "size": "1920x1454",
+  "grade": "hqdn3d=1.5:1.5:4:4,unsharp=7:7:0.6,eq=contrast=1.05",
+  "title": "Flight of AS-506 (Apollo 11), 16 July 1969",
+  "author": "NASA / JSC",
+  "license": "Public domain (NASA)",
+  "url": "https://commons.wikimedia.org/wiki/File:Flight_of_AS-506_(Apollo_11)_from_lift-off_to_1_min_after_S-IC_stage_separation,_VJSC_1425D-q1.ogv",
+  "speed": 1.6
+ },
+ "landing-descent": {
+  "repo": "themaxboucher/2026-NASA-space-apps-challenge",
+  "path": "public/media/apollo11-lm.mp4",
+  "in": 3.67,
+  "dur": 8.2,
+  "realtime": true,
+  "crop": "712:478:4:4",
+  "size": "1440x1080",
+  "grade": "unsharp=5:5:0.4,eq=contrast=1.06",
+  "title": "Landing film from Eagle's window, 20 July 1969 (255-HQ-194)",
+  "author": "NASA",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-The_Flight_of_Apollo_11_The_Eagle_Has_Landed_HS_from_Film_JSC-DVC_1928"
+ },
+ "landing-surface": {
+  "repo": "themaxboucher/2026-NASA-space-apps-challenge",
+  "path": "public/media/apollo11-lm.mp4",
+  "in": 18.5,
+  "dur": 10.6,
+  "realtime": true,
+  "crop": "712:478:4:4",
+  "size": "1440x1080",
+  "grade": "unsharp=5:5:0.4,eq=contrast=1.06",
+  "title": "Landing film from Eagle's window, 20 July 1969 (255-HQ-194)",
+  "author": "NASA",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-The_Flight_of_Apollo_11_The_Eagle_Has_Landed_HS_from_Film_JSC-DVC_1928"
+ },
+ "first-step": {
+  "repo": "themaxboucher/2026-NASA-space-apps-challenge",
+  "path": "public/media/apollo11-lm--first-step.mp4",
+  "in": 9.0,
+  "dur": 10.3,
+  "realtime": true,
+  "crop": "1040:712:120:4",
+  "size": "1578x1080",
+  "grade": "unsharp=5:5:0.4,eq=contrast=1.05",
+  "title": "Apollo 11 moonwalk television, 20 July 1969",
+  "author": "NASA",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/Apollo_11_moonwalk_montage_720p"
+ },
+ "moon-flag": {
+  "repo": "Dhruvonlys9320/Space-D",
+  "path": "Apollo11.mp4",
+  "in": 118.76,
+  "dur": 1.32,
+  "realtime": true,
+  "crop": "780:439:376:160",
+  "size": "1920x1080",
+  "grade": "unsharp=5:5:0.4,eq=contrast=1.08:brightness=-0.02",
+  "title": "Apollo 11 moonwalk television, 20 July 1969",
+  "author": "NASA",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/Apollo_11_moonwalk_montage_720p"
+ },
+ "voyager-launch": {
+  "repo": "themaxboucher/2026-NASA-space-apps-challenge",
+  "path": "public/media/voyager1.mp4",
+  "in": 9.05,
+  "dur": 2.9,
+  "crop": "720:405:11:215",
+  "grade": "colorbalance=rs=-.03:gs=.02:bs=-.12:rm=.0:gm=.01:bm=-.15:rh=.02:gh=-.01:bh=-.05,eq=contrast=1.3:brightness=-0.14:gamma=0.86:saturation=1.05,unsharp=5:5:0.4",
+  "title": "Voyager 1 launch, 5 September 1977",
+  "author": "NASA/JPL",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/JPL-19770905-VOYAGEf-0001-AVC2002151%20Voyager%201%20Launches",
+  "realtime": true,
+  "size": "1920x1080"
+ },
+ "ingenuity": {
+  "repo": "ShrodengerCat/EL--GATTO",
+  "path": "public/media/ingenuity/ingenuity-first-flight.mp4",
+  "in": 15.0,
+  "dur": 8.6,
+  "crop": "960:540:160:180",
+  "grade": "unsharp=5:5:0.5,eq=contrast=1.1:saturation=1.05",
+  "title": "Ingenuity's first flight on Mars, 19 April 2021",
+  "author": "NASA/JPL-Caltech/ASU/MSSS",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/JPL-20210419-TECHf-0001-First%20Video%20of%20NASA%E2%80%99s%20Ingenuity%20Mars%20Helicopter%20in%20Flight"
+ },
+ "ingenuity-navcam": {
+  "repo": "themaxboucher/2026-NASA-space-apps-challenge",
+  "path": "public/media/ingenuity--nav-camera.mp4",
+  "in": 8.4,
+  "dur": 5,
+  "crop": "624:351:8:64",
+  "grade": "unsharp=5:5:0.4,eq=contrast=1.15:brightness=-0.05",
+  "title": "Ingenuity flight 25, navigation camera, 8 April 2022",
+  "author": "NASA/JPL-Caltech",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/JPL-20220527-M2020f-0001-NASAs_Ingenuity_Mars_Helicopter_Captures_Video_of_Record_Flight2"
+ },
+ "webb-cliffs": {
+  "repo": "Hamido212/kumo-wallpapers",
+  "path": "loops/esawebb/esawebb-cosmic-cliffs-pan.mp4",
+  "in": 0,
+  "dur": 8,
+  "grade": "eq=contrast=1.06:saturation=1.05",
+  "title": "Cosmic Cliffs (Webb)",
+  "author": "NASA, ESA, CSA, STScI",
+  "license": "CC BY 4.0",
+  "url": "https://esawebb.org/videos/weic2205c/"
+ },
+ "aurora": {
+  "repo": "Hamido212/kumo-wallpapers",
+  "path": "loops/nasa/nasa-iss-aurora-limb.mp4",
+  "in": 0,
+  "dur": 6.5,
+  "grade": "eq=contrast=1.05",
+  "title": "Aurora over Earth's limb from the ISS, Expedition 65",
+  "author": "NASA Johnson Space Center",
+  "license": "Public domain (NASA)",
+  "url": "https://images.nasa.gov/details/jsc2022m000172_Earth_in_4K_Expedition_65_Edition"
+ },
+ "night-trees": {
+  "repo": "ManmathX/codevengers",
+  "path": "9940664-hd_1920_1080_24fps.mp4",
+  "in": 1,
+  "dur": 9,
+  "grade": "curves=all='0/0 0.12/0.15 0.4/0.55 1/1',eq=saturation=1.1",
+  "title": "Sky at night with Milky Way",
+  "author": "John Mackintosh / Pexels",
+  "license": "Pexels License",
+  "url": "https://www.pexels.com/video/sky-at-night-with-milky-way-9940664/"
+ }
+}

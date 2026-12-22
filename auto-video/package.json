@@ -1,0 +1,37 @@
+{
+  "name": "auto-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto-Create-Video (naskah JSON, pemilih SFX) + Remotion (render) untuk video YouTube 16:9 dari footage asli, tanpa narator",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "video": "tsx src/cli.ts",
+    "studio": "remotion studio src/remotion/index.tsx --public-dir=.cache/public",
+    "test": "vitest run",
+    "periksa": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/media": "^4.0.551",
+    "@remotion/noise": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "@remotion/transitions": "^4.0.551",
+    "@sparticuz/chromium": "^158.0.1",
+    "auto-news-video": "github:hoquanghai/Auto-Create-Video#8c2e04337ca7fb574692c5830dafde35ac2017cd",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
