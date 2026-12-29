@@ -42,3 +42,13 @@ skills-lock.json
 .claude
 # Third-party MoneyPrinterTurbo checkout (installed locally, never committed)
 /moneyprinterturbo/
+
+# Generated YouTube renders: keep the pipeline and docs, keep media out of Git
+/output/**/assets/
+/output/**/work/
+/output/**/*.mp4
+/output/**/*.png
+
+# Python
+__pycache__/
+*.pyc
