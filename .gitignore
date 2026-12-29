@@ -40,3 +40,5 @@ out/
 skills-lock.json
 .agents
 .claude
+# Third-party MoneyPrinterTurbo checkout (installed locally, never committed)
+/moneyprinterturbo/
