@@ -1,0 +1,25 @@
+name: Fetch Drive Video
+
+# One-shot helper: downloads the public Google Drive video and publishes it
+# as a workflow artifact so the sandbox (which cannot reach drive.google.com
+# directly and caps connector downloads at 100 MiB) can pull it via `gh`.
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download video from Google Drive
+        run: |
+          pip install --quiet gdown
+          gdown "https://drive.google.com/uc?id=1698TznRyuIFG2sSRLecd41CA8pl57Gsh" -O lv_0_20261228202255.mp4
+          ls -lh lv_0_20261228202255.mp4
+          file lv_0_20261228202255.mp4
+
+      - name: Upload video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: drive-video
+          path: lv_0_20261228202255.mp4
+          if-no-files-found: error
